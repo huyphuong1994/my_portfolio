@@ -3,13 +3,25 @@
 /**
  * A compact VI ⇄ EN switch, styled as a terminal flag.
  * Sits in the header and in the mobile drawer.
+ *
+ * Dùng thẻ <a> thật để crawler đi theo được sang bản ngôn ngữ còn lại. Hai ngôn
+ * ngữ nằm ở hai root layout khác nhau nên chuyển trang vốn là tải lại toàn trang.
  */
 
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { localizedPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import type { Locale } from "@/types";
+
+const OPTIONS: { locale: Locale; label: string }[] = [
+  { locale: "vi", label: "VI" },
+  { locale: "en", label: "EN" },
+];
 
 export function LanguageToggle({ className }: { className?: string }) {
-  const { locale, setLocale } = useLanguage();
+  const { locale } = useLanguage();
+  const pathname = usePathname();
 
   return (
     <div
@@ -20,32 +32,22 @@ export function LanguageToggle({ className }: { className?: string }) {
         className
       )}
     >
-      <button
-        type="button"
-        onClick={() => setLocale("vi")}
-        aria-pressed={locale === "vi"}
-        className={cn(
-          "rounded px-2 py-1 transition-colors",
-          locale === "vi"
-            ? "bg-[var(--color-term-green)]/15 text-[var(--color-term-green)]"
-            : "text-[var(--color-fg-dim)] hover:text-[var(--color-fg-muted)]"
-        )}
-      >
-        VI
-      </button>
-      <button
-        type="button"
-        onClick={() => setLocale("en")}
-        aria-pressed={locale === "en"}
-        className={cn(
-          "rounded px-2 py-1 transition-colors",
-          locale === "en"
-            ? "bg-[var(--color-term-green)]/15 text-[var(--color-term-green)]"
-            : "text-[var(--color-fg-dim)] hover:text-[var(--color-fg-muted)]"
-        )}
-      >
-        EN
-      </button>
+      {OPTIONS.map((option) => (
+        <a
+          key={option.locale}
+          href={localizedPath(pathname, option.locale)}
+          hrefLang={option.locale}
+          aria-current={locale === option.locale ? "true" : undefined}
+          className={cn(
+            "rounded px-2 py-1 transition-colors",
+            locale === option.locale
+              ? "bg-[var(--color-term-green)]/15 text-[var(--color-term-green)]"
+              : "text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
+          )}
+        >
+          {option.label}
+        </a>
+      ))}
     </div>
   );
 }

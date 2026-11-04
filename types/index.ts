@@ -40,6 +40,15 @@ export interface Skill {
   years: number;
 }
 
+/** Nội dung riêng của trang chi tiết dự án. */
+export interface ProjectCaseStudy {
+  /** Slug trên URL, dùng dấu gạch ngang. */
+  slug: string;
+  metaTitle: Bilingual;
+  metaDescription: Bilingual;
+  features: Bilingual[];
+}
+
 /** A project displayed in the projects grid. */
 export interface Project {
   slug: string;
@@ -54,6 +63,30 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;
+  /** Có giá trị thì dự án được tạo trang chi tiết riêng. */
+  caseStudy?: ProjectCaseStudy;
+}
+
+/** Một dịch vụ, mỗi dịch vụ có một trang riêng ở cả hai ngôn ngữ. */
+export interface Service {
+  /** Định danh ngắn, dùng cho @id trong JSON-LD. */
+  key: string;
+  slug: Bilingual;
+  /** Giá trị schema.org serviceType. */
+  serviceType: string;
+  name: Bilingual;
+  /** Mô tả một dòng cho danh sách dịch vụ ở trang chủ. */
+  summary: Bilingual;
+  metaTitle: Bilingual;
+  metaDescription: Bilingual;
+  intro: Bilingual;
+  scope: Bilingual[];
+  audience: Bilingual[];
+  /** Thành tích thực tế, lấy trực tiếp từ dữ liệu kinh nghiệm. */
+  proof: Bilingual[];
+  /** Slug trong caseStudy của các dự án liên quan. */
+  projectSlugs: string[];
+  stack: string[];
 }
 
 /** A work/education entry in the experience timeline. */

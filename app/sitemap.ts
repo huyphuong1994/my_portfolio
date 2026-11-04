@@ -1,7 +1,24 @@
 import type { MetadataRoute } from "next";
-import { SITE_LAST_MODIFIED, SITE_URL } from "@/lib/site";
+import { caseStudies } from "@/lib/data";
+import { absoluteUrl, homePath, projectPath, servicePath } from "@/lib/routes";
+import { services } from "@/lib/services";
+import { SITE_LAST_MODIFIED } from "@/lib/site";
+import type { Locale } from "@/types";
+
+const LOCALES: Locale[] = ["vi", "en"];
 
 // Bỏ changeFrequency/priority vì Google bỏ qua hai trường này.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE_URL, lastModified: SITE_LAST_MODIFIED }];
+  const paths = LOCALES.flatMap((locale) => [
+    homePath(locale),
+    ...services.map((service) => servicePath(service, locale)),
+    ...caseStudies.map((project) =>
+      projectPath(project.caseStudy.slug, locale)
+    ),
+  ]);
+
+  return paths.map((path) => ({
+    url: absoluteUrl(path),
+    lastModified: SITE_LAST_MODIFIED,
+  }));
 }

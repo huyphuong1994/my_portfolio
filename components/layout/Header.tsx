@@ -10,17 +10,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navItems, personal } from "@/lib/data";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { homePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const pathname = usePathname();
+
+  // Ở trang con, các anchor phải trỏ về trang chủ của đúng ngôn ngữ.
+  const anchorBase = pathname === homePath(locale) ? "" : homePath(locale);
 
   // Thicken the header once the user scrolls past the hero.
   useEffect(() => {
@@ -54,7 +60,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         {/* Left — CLI breadcrumb */}
         <Link
-          href="#top"
+          href={`${anchorBase}#top`}
           className="group flex items-center gap-2 text-xs font-medium sm:text-sm"
           aria-label="Home"
         >
@@ -75,7 +81,7 @@ export function Header() {
           {navItems.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={`${anchorBase}${item.href}`}
               title={t(item.label)}
               className="group rounded-md px-2.5 py-1.5 text-xs text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-term-green)]"
             >
@@ -117,7 +123,7 @@ export function Header() {
               {navItems.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={`${anchorBase}${item.href}`}
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between rounded-md px-3 py-2.5 text-sm text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-term-green)]"
                 >

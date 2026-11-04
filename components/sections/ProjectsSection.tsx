@@ -7,9 +7,11 @@
  */
 
 import { motion } from "framer-motion";
-import { ExternalLink, Sparkles, Clock, Archive } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ExternalLink, Sparkles, Clock, Archive } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
-import { projects } from "@/lib/data";
+import { projects, projectStatusLabels } from "@/lib/data";
+import { projectPath } from "@/lib/routes";
 import type { Project } from "@/types";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -20,17 +22,17 @@ const statusConfig: Record<
   { label: { vi: string; en: string }; color: string; Icon: typeof Sparkles }
 > = {
   shipped: {
-    label: { vi: "Đã release", en: "Shipped" },
+    label: projectStatusLabels.shipped,
     color: "text-[var(--color-term-green)] bg-[var(--color-term-green)]/10 border-[var(--color-term-green)]/30",
     Icon: Sparkles,
   },
   "in-progress": {
-    label: { vi: "Đang làm", en: "In progress" },
+    label: projectStatusLabels["in-progress"],
     color: "text-[var(--color-term-amber)] bg-[var(--color-term-amber)]/10 border-[var(--color-term-amber)]/30",
     Icon: Clock,
   },
   archived: {
-    label: { vi: "Lưu trữ", en: "Archived" },
+    label: projectStatusLabels.archived,
     color: "text-[var(--color-fg-dim)] bg-[var(--color-fg-dim)]/10 border-[var(--color-fg-dim)]/30",
     Icon: Archive,
   },
@@ -214,7 +216,16 @@ function ProjectCard({
         </div>
 
         {/* Action links */}
-        <div className="flex items-center gap-3 border-t border-[var(--color-border)] pt-3">
+        <div className="flex flex-wrap items-center gap-3 border-t border-[var(--color-border)] pt-3">
+          {project.caseStudy && (
+            <Link
+              href={projectPath(project.caseStudy.slug, locale)}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-term-green)] transition-colors hover:text-[var(--color-term-green-bright)]"
+            >
+              {locale === "vi" ? "Xem chi tiết" : "Read more"}
+              <ArrowRight size={12} />
+            </Link>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}

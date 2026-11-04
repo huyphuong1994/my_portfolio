@@ -3,6 +3,7 @@ import type {
   HeroStat,
   NavItem,
   Project,
+  ProjectCaseStudy,
   Skill,
   Bilingual,
 } from "@/types";
@@ -35,6 +36,7 @@ export const personal = {
   phoneE164: "+84395765120",
   github: "https://github.com/huyphuong1994",
   githubHandle: "huyphuong1994",
+  linkedin: "https://www.linkedin.com/in/phuong-dao-huy-a8ab99272/",
   available: true,
   // Postal address — dùng cho JSON-LD Person/ProfessionalService.
   // Giữ ở mức quận/phường là đủ để Google chấp nhận, không cần lộ địa chỉ nhà.
@@ -61,6 +63,11 @@ export const navItems: NavItem[] = [
     href: "#skills",
     flag: "--skills",
     label: { vi: "Kỹ năng", en: "Skills" },
+  },
+  {
+    href: "#services",
+    flag: "--services",
+    label: { vi: "Dịch vụ", en: "Services" },
   },
   {
     href: "#projects",
@@ -181,6 +188,27 @@ export const projects: Project[] = [
     liveUrl: "https://vngolf-portal.vnpay.vn",
     githubUrl: "",
     featured: true,
+    caseStudy: {
+      slug: "golf-platform",
+      metaTitle: {
+        vi: "Golf Platform: hệ thống quản lý sân golf",
+        en: "Golf Platform: Golf Course Management System",
+      },
+      metaDescription: {
+        vi: "Hệ thống CMS quản lý sân golf: booking, điều hành flight, caddie, buggy, voucher, thanh toán và hoá đơn. Xây bằng React.js, Golang, MySQL và Redis.",
+        en: "A golf course management CMS covering booking, flight operations, caddies, buggies, vouchers, payments and invoicing. Built with React.js, Golang, MySQL and Redis.",
+      },
+      features: [
+        { vi: "Booking đặt lịch", en: "Tee time booking and scheduling" },
+        { vi: "GO điều hành flight", en: "Flight operations for golf operators" },
+        { vi: "Quản lý caddie và buggy", en: "Caddie and buggy management" },
+        { vi: "Quản lý voucher", en: "Voucher management" },
+        {
+          vi: "Tích hợp thanh toán và xuất hoá đơn",
+          en: "Integrated payments and invoicing",
+        },
+      ],
+    },
   },
   {
     slug: "my_wedding",
@@ -190,7 +218,7 @@ export const projects: Project[] = [
       en: "Online wedding invitations.",
     },
     description: {
-      vi: "Bắt nguồn từ chính đám cưới của bản thân đã tạo ra web https://wedding-hp-ma.vercel.app để mới cưới, " +
+      vi: "Bắt nguồn từ chính đám cưới của bản thân đã tạo ra web https://wedding-hp-ma.vercel.app để mời cưới, " +
           "tôi đang thực hiện một app cho người khác có thể tự tạo thiệp mời cưới online cho họ.",
       en: "Inspired by my own wedding, which led to the creation of the website https://wedding-hp-ma.vercel.app, I am now developing an app that allows others to create their own online wedding invitations.",
     },
@@ -201,6 +229,27 @@ export const projects: Project[] = [
     liveUrl: "https://wixio-fe.vercel.app",
     githubUrl: "https://github.com/huyphuong1994",
     featured: true,
+    caseStudy: {
+      slug: "my-wedding",
+      metaTitle: {
+        vi: "My Wedding: ứng dụng thiệp mời cưới online",
+        en: "My Wedding: Online Wedding Invitation App",
+      },
+      metaDescription: {
+        vi: "Từ website đám cưới của chính mình đến ứng dụng giúp mọi người tự tạo thiệp mời cưới online. Xây bằng Vue.js, Next.js, Golang và MySQL.",
+        en: "From my own wedding website to an app that lets anyone create online wedding invitations. Built with Vue.js, Next.js, Golang and MySQL.",
+      },
+      features: [
+        {
+          vi: "Bắt nguồn từ website mời cưới cho đám cưới của chính tôi",
+          en: "Started as the invitation website for my own wedding",
+        },
+        {
+          vi: "Đang phát triển thành ứng dụng để mọi người tự tạo thiệp mời cưới online",
+          en: "Growing into an app where anyone can create their own online invitations",
+        },
+      ],
+    },
   },
   {
     slug: "grid_bot",
@@ -219,6 +268,31 @@ export const projects: Project[] = [
     status: "shipped",
     githubUrl: "",
     featured: true,
+    caseStudy: {
+      slug: "grid-bot-trading",
+      metaTitle: {
+        vi: "Grid Bot Trading: bot giao dịch dạng lưới",
+        en: "Grid Bot Trading: Automated Grid Trading Bot",
+      },
+      metaDescription: {
+        vi: "Ứng dụng desktop giao dịch tự động dạng lưới khi thị trường đi ngang, có tích hợp AI phân tích thị trường. Xây bằng Python, Electron.js, SQLite và OpenAI.",
+        en: "A desktop app that runs grid trading in sideways markets, with AI market analysis built in. Made with Python, Electron.js, SQLite and OpenAI.",
+      },
+      features: [
+        {
+          vi: "Ứng dụng desktop giao dịch tự động dạng lưới",
+          en: "Desktop app for automated grid trading",
+        },
+        {
+          vi: "Hoạt động khi thị trường đi ngang, ít biến động",
+          en: "Designed for sideways markets with low volatility",
+        },
+        {
+          vi: "Tích hợp AI phân tích thị trường",
+          en: "Built-in AI market analysis",
+        },
+      ],
+    },
   },
   {
     slug: "all",
@@ -228,7 +302,7 @@ export const projects: Project[] = [
       en: "During my career, I've worked on numerous projects for both the company and as a freelancer.",
     },
     description: {
-      vi: "Sau hơn 8 năm làm nghê, đã làm rất nhiều dự án lớn nhỏ khác như: dự án quản lý đại lý phân phối xe cho khách hàng nhật," +
+      vi: "Sau hơn 8 năm làm nghề, đã làm rất nhiều dự án lớn nhỏ khác như: dự án quản lý đại lý phân phối xe cho khách hàng nhật," +
           "dự án quản lý đơn hàng tập trung của VCcorp, dự án cho thuê xe oto... Và nhiều dự án khác.",
       en: "After more than 8 years in the profession, I have worked on many large and small projects such as: a project managing car dealerships for Japanese customers, a centralized order management project for VCorp, a car rental project... and many other projects.",
     },
@@ -294,6 +368,19 @@ export const projects: Project[] = [
     featured: false,
   },
 ];
+
+/** Các dự án có trang chi tiết riêng. */
+export const caseStudies = projects.filter(
+  (project): project is Project & { caseStudy: ProjectCaseStudy } =>
+    Boolean(project.caseStudy)
+);
+
+/** Nhãn trạng thái dự án, dùng chung cho thẻ dự án và trang chi tiết. */
+export const projectStatusLabels: Record<Project["status"], Bilingual> = {
+  shipped: { vi: "Đã release", en: "Shipped" },
+  "in-progress": { vi: "Đang làm", en: "In progress" },
+  archived: { vi: "Lưu trữ", en: "Archived" },
+};
 
 /* ============================================================
    Experience — shown as git log entries
