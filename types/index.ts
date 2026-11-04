@@ -16,8 +16,8 @@ export interface Bilingual {
 export interface NavItem {
   /** Anchor target on the page, e.g. "#projects". */
   href: string;
-  /** Display label (CLI flag form, e.g. "--projects"). */
-  flag: string;
+  /** Bilingual display label in CLI flag form, e.g. "--dự-án" / "--projects". */
+  flag: Bilingual;
   /** Bilingual human-readable label. */
   label: Bilingual;
 }

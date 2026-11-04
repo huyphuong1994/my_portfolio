@@ -62,47 +62,51 @@ export function Header() {
         <Link
           href={`${anchorBase}#top`}
           className="group flex items-center gap-2 text-xs font-medium sm:text-sm"
-          aria-label="Home"
+          aria-label={t({ vi: "Trang chủ", en: "Home" })}
         >
           <span className="text-[var(--color-fg-dim)]">~/portfolio</span>
           <span className="text-[var(--color-term-green)]">$</span>
           <span className="text-[var(--color-fg)] transition-colors group-hover:text-[var(--color-term-green)]">
             {personal.handle}
           </span>
-          <span className="hidden text-[var(--color-fg-dim)] sm:inline">
+          <span className="hidden text-[var(--color-fg-dim)] sm:inline lg:hidden xl:inline">
             --start
           </span>
         </Link>
 
         <div className="flex-1" />
 
-        {/* Desktop nav — CLI flags */}
-        <nav className="hidden items-center gap-1 md:flex">
+        {/* Desktop nav — CLI flags. Từ lg trở lên mới đủ chỗ cho cả hai ngôn ngữ. */}
+        <nav className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={`${anchorBase}${item.href}`}
               title={t(item.label)}
-              className="group rounded-md px-2.5 py-1.5 text-xs text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-term-green)]"
+              className="group whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-term-green)]"
             >
               <span className="text-[var(--color-fg-dim)] group-hover:text-[var(--color-term-green)]/70">
-                {item.flag.slice(0, 2)}
+                {t(item.flag).slice(0, 2)}
               </span>
-              <span>{item.flag.slice(2)}</span>
+              <span>{t(item.flag).slice(2)}</span>
             </a>
           ))}
         </nav>
 
-        <div className="hidden h-6 w-px bg-[var(--color-border)] md:block" />
+        <div className="hidden h-6 w-px bg-[var(--color-border)] lg:block" />
 
-        <LanguageToggle className="hidden md:inline-flex" />
+        <LanguageToggle className="hidden lg:inline-flex" />
 
         {/* Mobile — hamburger */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elev)] text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-term-green)] md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elev)] text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-term-green)] lg:hidden"
+          aria-label={t(
+            open
+              ? { vi: "Đóng menu", en: "Close menu" }
+              : { vi: "Mở menu", en: "Open menu" }
+          )}
           aria-expanded={open}
         >
           {open ? <X size={16} /> : <Menu size={16} />}
@@ -117,7 +121,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="border-t border-[var(--color-border)] bg-[var(--color-bg-elev)] md:hidden"
+            className="border-t border-[var(--color-border)] bg-[var(--color-bg-elev)] lg:hidden"
           >
             <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
               {navItems.map((item) => (
@@ -129,9 +133,9 @@ export function Header() {
                 >
                   <span>
                     <span className="text-[var(--color-fg-dim)]">
-                      {item.flag.slice(0, 2)}
+                      {t(item.flag).slice(0, 2)}
                     </span>
-                    <span>{item.flag.slice(2)}</span>
+                    <span>{t(item.flag).slice(2)}</span>
                   </span>
                   <span className="text-xs text-[var(--color-fg-dim)]">
                     {t(item.label)}

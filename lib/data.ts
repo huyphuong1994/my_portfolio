@@ -56,32 +56,32 @@ export const personal = {
 export const navItems: NavItem[] = [
   {
     href: "#about",
-    flag: "--about",
+    flag: { vi: "--giới-thiệu", en: "--about" },
     label: { vi: "Giới thiệu", en: "About" },
   },
   {
     href: "#skills",
-    flag: "--skills",
+    flag: { vi: "--kỹ-năng", en: "--skills" },
     label: { vi: "Kỹ năng", en: "Skills" },
   },
   {
     href: "#services",
-    flag: "--services",
+    flag: { vi: "--dịch-vụ", en: "--services" },
     label: { vi: "Dịch vụ", en: "Services" },
   },
   {
     href: "#projects",
-    flag: "--projects",
+    flag: { vi: "--dự-án", en: "--projects" },
     label: { vi: "Dự án", en: "Projects" },
   },
   {
     href: "#experience",
-    flag: "--experience",
+    flag: { vi: "--kinh-nghiệm", en: "--experience" },
     label: { vi: "Kinh nghiệm", en: "Experience" },
   },
   {
     href: "#contact",
-    flag: "--contact",
+    flag: { vi: "--liên-hệ", en: "--contact" },
     label: { vi: "Liên hệ", en: "Contact" },
   },
 ];
