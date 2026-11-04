@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { jetbrains } from "@/lib/fonts";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "404 · Đào Huy Phương",
   description: "Không tìm thấy trang này.",
 };
