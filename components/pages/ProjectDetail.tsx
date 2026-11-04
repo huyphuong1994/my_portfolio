@@ -57,6 +57,8 @@ export function ProjectDetail({
         description: metaDescription[locale],
         path: projectPath(slug, locale),
         keywords: project.tags,
+        dateCreated: project.year,
+        liveUrl: project.liveUrl,
       })}
     >
       <DocHeader

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { personal } from "@/lib/data";
+import { experiences, personal } from "@/lib/data";
 import { absoluteUrl, homePath, servicePath } from "@/lib/routes";
 import { services } from "@/lib/services";
 import { SITE_LAST_MODIFIED, SITE_URL } from "@/lib/site";
@@ -275,9 +275,11 @@ export function homeJsonLd(locale: Locale) {
             "@type": "Offer",
             itemOffered: { "@id": serviceId(key) },
           })),
+          // Lấy tên từ dữ liệu kinh nghiệm để khớp với chữ hiển thị trên trang.
           worksFor: {
             "@type": "Organization",
-            name: "Caro Technology Solutions",
+            name: experiences[0].company,
+            alternateName: "Caro Technology Solutions",
           },
         },
       },
@@ -356,12 +358,16 @@ export function projectJsonLd({
   description,
   path,
   keywords,
+  dateCreated,
+  liveUrl,
 }: {
   locale: Locale;
   name: string;
   description: string;
   path: string;
   keywords: string[];
+  dateCreated: string;
+  liveUrl?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -373,7 +379,10 @@ export function projectJsonLd({
         url: absoluteUrl(path),
         inLanguage: locale,
         keywords: keywords.join(", "),
+        dateCreated,
         creator: personReference,
+        // Nối trang dự án với sản phẩm thật, ví dụ App Store hoặc website đang chạy.
+        ...(liveUrl && { sameAs: liveUrl }),
       },
       breadcrumb(locale, name, path),
     ],

@@ -1,6 +1,7 @@
 import {
   ContactPanel,
   DocColumns,
+  DocFaq,
   DocHeader,
   DocList,
   DocPage,
@@ -12,7 +13,7 @@ import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { caseStudies } from "@/lib/data";
 import { projectPath, servicePath } from "@/lib/routes";
 import { serviceJsonLd } from "@/lib/seo";
-import { services } from "@/lib/services";
+import { commonFaq, services } from "@/lib/services";
 import type { Bilingual, Locale, Service } from "@/types";
 
 const COPY = {
@@ -20,6 +21,7 @@ const COPY = {
   audience: { vi: "Phù hợp với ai", en: "Who it's for" },
   proof: { vi: "Kinh nghiệm thực tế", en: "Track record" },
   projects: { vi: "Dự án liên quan", en: "Related projects" },
+  faq: { vi: "Câu hỏi thường gặp", en: "Frequently asked questions" },
   others: { vi: "Dịch vụ khác", en: "Other services" },
 } satisfies Record<string, Bilingual>;
 
@@ -80,6 +82,15 @@ export function ServiceDetail({
                   href: projectPath(project.caseStudy.slug, locale),
                   label: project.title,
                   note: project.summary[locale],
+                }))}
+              />
+            </DocSection>
+
+            <DocSection title={COPY.faq[locale]}>
+              <DocFaq
+                items={[...service.faq, ...commonFaq].map((item) => ({
+                  question: item.question[locale],
+                  answer: item.answer[locale],
                 }))}
               />
             </DocSection>

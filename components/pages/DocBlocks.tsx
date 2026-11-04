@@ -172,6 +172,28 @@ export function DocList({
   );
 }
 
+/** Câu hỏi thường gặp; để mở sẵn thay vì accordion để mọi câu trả lời nằm trong HTML. */
+export function DocFaq({
+  items,
+}: {
+  items: { question: string; answer: string }[];
+}) {
+  return (
+    <div className="space-y-6">
+      {items.map(({ question, answer }) => (
+        <div key={question}>
+          <h3 className="mb-1.5 text-sm font-medium text-[var(--color-fg)] sm:text-base">
+            {question}
+          </h3>
+          <p className="text-sm leading-relaxed text-[var(--color-fg-muted)] sm:text-base">
+            {answer}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function TagList({ tags }: { tags: string[] }) {
   return (
     <div className="flex flex-wrap gap-1.5">

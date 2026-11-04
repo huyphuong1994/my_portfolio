@@ -1,13 +1,40 @@
 import { experiences } from "@/lib/data";
-import type { Service } from "@/types";
+import type { FaqItem, Service } from "@/types";
 
 const [caro, vccorp, paditech] = experiences;
+
+/** Câu hỏi áp dụng cho mọi dịch vụ, hiển thị sau câu hỏi riêng của từng trang. */
+export const commonFaq: FaqItem[] = [
+  {
+    question: {
+      vi: "Làm sao để bắt đầu và nhận báo giá?",
+      en: "How do I get started and get a quote?",
+    },
+    answer: {
+      vi: "Gửi yêu cầu qua form liên hệ, email hoặc gọi/Zalo số 0395765120. Tôi phản hồi trong vòng 24h làm việc và báo giá theo phạm vi công việc cụ thể.",
+      en: "Send a request through the contact form, by email, or by phone or Zalo at +84 395 765 120. I reply within 24 working hours and quote based on the actual scope of work.",
+    },
+  },
+  {
+    question: {
+      vi: "Có nhận khách ở tỉnh khác hoặc nước ngoài không?",
+      en: "Do you work with clients outside Hanoi or outside Vietnam?",
+    },
+    answer: {
+      vi: "Có. Tôi ở Hà Nội và làm việc remote với khách hàng trong nước lẫn quốc tế, bằng tiếng Việt hoặc tiếng Anh.",
+      en: "Yes. I'm based in Hanoi and work remotely with clients in Vietnam and abroad, in Vietnamese or English.",
+    },
+  },
+];
 
 /**
  * Nội dung các trang dịch vụ. Chỉ dùng thông tin đã công khai trong portfolio
  * và llms.txt; phần `proof` tham chiếu thẳng tới dữ liệu kinh nghiệm để số liệu
  * luôn khớp với trang chủ. Riêng dịch vụ mobile, `proof` lấy từ dự án Sổ Thu Chi
  * vì các vị trí đã làm chưa có thành tích về app.
+ *
+ * Câu trả lời trong `faq` viết đủ ý và nhắc lại số liệu để mỗi câu đứng độc lập
+ * được, nên khi đổi số liệu ở lib/data.ts cần sửa cả ở đây.
  */
 export const services: Service[] = [
   {
@@ -76,6 +103,38 @@ export const services: Service[] = [
       "TypeScript",
       "Tailwind CSS",
       "Laravel",
+    ],
+    faq: [
+      {
+        question: {
+          vi: "Có làm cả frontend và backend không?",
+          en: "Do you handle both frontend and backend?",
+        },
+        answer: {
+          vi: "Có. Tôi nhận trọn website từ giao diện đến backend, dùng Next.js, React, Vue.js hoặc Nuxt.js cho frontend và Laravel, Golang hoặc Python cho backend.",
+          en: "Yes. I take on the whole website from interface to backend, using Next.js, React, Vue.js or Nuxt.js on the frontend and Laravel, Go or Python on the backend.",
+        },
+      },
+      {
+        question: {
+          vi: "Website có được tối ưu SEO và tốc độ không?",
+          en: "Is the website optimized for SEO and speed?",
+        },
+        answer: {
+          vi: "Có. SEO, Core Web Vitals và bảo mật được tính ngay từ khi xây dựng. Ở PADITECH, tôi tham gia tối ưu SEO và hiệu năng, nâng điểm PageSpeed trung bình từ 45 lên 92.",
+          en: "Yes. SEO, Core Web Vitals and security are built in from the start. At PADITECH, my SEO and performance work raised the average PageSpeed score from 45 to 92.",
+        },
+      },
+      {
+        question: {
+          vi: "Có làm website nhiều ngôn ngữ không?",
+          en: "Can you build multilingual websites?",
+        },
+        answer: {
+          vi: "Có. ToolNest chạy ba ngôn ngữ là tiếng Việt, tiếng Anh và tiếng Trung, còn portfolio này có hai bản tiếng Việt và tiếng Anh.",
+          en: "Yes. ToolNest runs in Vietnamese, English and Chinese, and this portfolio has Vietnamese and English versions.",
+        },
+      },
     ],
   },
   {
@@ -165,6 +224,38 @@ export const services: Service[] = [
       "Golang",
       "PostgreSQL",
     ],
+    faq: [
+      {
+        question: {
+          vi: "Nên làm app native hay đa nền tảng?",
+          en: "Should my app be native or cross-platform?",
+        },
+        answer: {
+          vi: "Tôi làm được cả hai. App chỉ cho iPhone, cần widget hoặc tính năng sâu của iOS thì nên làm native bằng Swift và SwiftUI. Cần cả iOS lẫn Android thì dùng React Native hoặc Flutter.",
+          en: "I build both. For an iPhone-only app that needs widgets or deep iOS features, native Swift and SwiftUI is the better fit. For both iOS and Android, I use React Native or Flutter.",
+        },
+      },
+      {
+        question: {
+          vi: "Có làm luôn backend cho app không?",
+          en: "Do you build the backend for the app too?",
+        },
+        answer: {
+          vi: "Có. Với Sổ Thu Chi, tôi tự xây cả app iOS lẫn backend đồng bộ nhiều thiết bị bằng Golang và PostgreSQL.",
+          en: "Yes. For Sổ Thu Chi, I built both the iOS app and the multi-device sync backend with Go and PostgreSQL.",
+        },
+      },
+      {
+        question: {
+          vi: "Có hỗ trợ đưa app lên App Store và Google Play không?",
+          en: "Can you publish the app to the App Store and Google Play?",
+        },
+        answer: {
+          vi: "Có, việc phát hành lên store nằm trong phạm vi dịch vụ. Sổ Thu Chi là app tôi đã tự phát hành trên App Store.",
+          en: "Yes, store release is part of the service. Sổ Thu Chi is an app I released on the App Store myself.",
+        },
+      },
+    ],
   },
   {
     key: "software",
@@ -235,6 +326,28 @@ export const services: Service[] = [
       "Docker",
       "Kubernetes",
     ],
+    faq: [
+      {
+        question: {
+          vi: "Có nhận hệ thống đang chạy, không phải làm mới từ đầu không?",
+          en: "Do you take on existing systems, not just new builds?",
+        },
+        answer: {
+          vi: "Có. Tôi nhận migration hệ thống legacy, refactor và tối ưu codebase cũ. Ở VCCorp, tôi migrate hệ thống PHP legacy sang Laravel và Vue.js, giảm 60% thời gian phát triển tính năng mới.",
+          en: "Yes. I handle legacy migrations, refactoring and tuning of existing codebases. At VCCorp, I migrated a legacy PHP stack to Laravel and Vue.js, cutting feature lead time by 60%.",
+        },
+      },
+      {
+        question: {
+          vi: "Đã làm hệ thống quy mô lớn chưa?",
+          en: "Have you worked on large-scale systems?",
+        },
+        answer: {
+          vi: "Rồi. Tôi đã xây và bảo trì nền tảng e-commerce B2B với hơn 1 triệu SKU, và thiết kế kiến trúc microservices Golang + Kafka giúp giảm 40% thời gian xử lý.",
+          en: "Yes. I built and maintained a B2B e-commerce platform with over 1 million SKUs, and designed a Go and Kafka microservices architecture that cut processing time by 40%.",
+        },
+      },
+    ],
   },
   {
     key: "ai",
@@ -291,5 +404,37 @@ export const services: Service[] = [
     proof: [caro.highlights[2]],
     projectSlugs: ["grid-bot-trading"],
     stack: ["OpenAI API", "Claude", "Python", "Prompt Engineering"],
+    faq: [
+      {
+        question: {
+          vi: "Có tích hợp AI vào sản phẩm đang chạy được không?",
+          en: "Can you add AI to a product that's already live?",
+        },
+        answer: {
+          vi: "Được. Dịch vụ này tập trung vào việc thêm chatbot, AI agent, tìm kiếm thông minh hoặc automation workflow vào sản phẩm có sẵn.",
+          en: "Yes. This service focuses on adding chatbots, AI agents, intelligent search or automation workflows to existing products.",
+        },
+      },
+      {
+        question: {
+          vi: "Dùng mô hình AI nào?",
+          en: "Which AI models do you work with?",
+        },
+        answer: {
+          vi: "Tôi tích hợp OpenAI, Claude và Gemini, chọn theo bài toán của từng sản phẩm.",
+          en: "I integrate OpenAI, Claude and Gemini, choosing based on what each product needs.",
+        },
+      },
+      {
+        question: {
+          vi: "Đã đưa AI vào công việc thực tế chưa?",
+          en: "Have you used AI in real work?",
+        },
+        answer: {
+          vi: "Rồi. Tôi đã tích hợp AI vào quy trình code review, tiết kiệm khoảng 8 giờ mỗi người mỗi tuần. Grid Bot Trading cũng có AI phân tích thị trường.",
+          en: "Yes. I integrated AI into a code review workflow, saving about 8 hours per developer each week. Grid Bot Trading also includes AI market analysis.",
+        },
+      },
+    ],
   },
 ];

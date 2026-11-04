@@ -70,6 +70,12 @@ export interface Project {
   caseStudy?: ProjectCaseStudy;
 }
 
+/** Một cặp câu hỏi và trả lời trên trang dịch vụ. */
+export interface FaqItem {
+  question: Bilingual;
+  answer: Bilingual;
+}
+
 /** Một dịch vụ, mỗi dịch vụ có một trang riêng ở cả hai ngôn ngữ. */
 export interface Service {
   /** Định danh ngắn, dùng cho @id trong JSON-LD. */
@@ -90,6 +96,8 @@ export interface Service {
   /** Slug trong caseStudy của các dự án liên quan. */
   projectSlugs: string[];
   stack: string[];
+  /** Câu hỏi riêng của dịch vụ, hiển thị trước các câu hỏi chung. */
+  faq: FaqItem[];
 }
 
 /** A work/education entry in the experience timeline. */

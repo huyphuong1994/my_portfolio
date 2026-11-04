@@ -13,17 +13,25 @@
 - **Email**: huyphuongk57ktb@gmail.com
 - **Phone / Zalo**: 0395765120 (+84 395 765 120)
 - **GitHub**: https://github.com/huyphuong1994
+- **LinkedIn**: https://www.linkedin.com/in/phuong-dao-huy-a8ab99272/
 - **Website**: https://huyphuong.dev
+- **Bản tiếng Anh**: https://huyphuong.dev/en
 
 ## Dịch vụ freelance / Services Offered
 
 ### Phát triển Website (Web Development)
+
+Chi tiết: https://huyphuong.dev/dich-vu/thiet-ke-website
+
 - Thiết kế và phát triển landing page, web bán hàng, web doanh nghiệp.
 - Hệ thống CMS, web admin quản trị nội bộ.
 - Tối ưu SEO, Core Web Vitals, hiệu năng.
 - Responsive, đa ngôn ngữ, bảo mật chuẩn OWASP.
 
 ### Phát triển App Di động (Mobile App Development)
+
+Chi tiết: https://huyphuong.dev/dich-vu/phat-trien-app-di-dong
+
 - App iOS native với Swift, SwiftUI.
 - App đa nền tảng iOS và Android với React Native hoặc Flutter.
 - Backend, REST API và đồng bộ dữ liệu cho app.
@@ -31,12 +39,18 @@
 - Đưa app lên App Store và Google Play.
 
 ### Phát triển Phần mềm (Software Development)
+
+Chi tiết: https://huyphuong.dev/dich-vu/phat-trien-phan-mem
+
 - Xây dựng SaaS, ứng dụng web phức tạp.
 - Microservices, REST API, GraphQL API.
 - Migration hệ thống legacy.
 - Refactor và tối ưu codebase cũ.
 
 ### Tích hợp AI (AI Integration)
+
+Chi tiết: https://huyphuong.dev/dich-vu/tich-hop-ai
+
 - Chatbot, AI agent với OpenAI / Claude / Gemini.
 - Automation workflow, intelligent search.
 - Content generation, AI-assisted code review.
@@ -59,16 +73,16 @@
 
 ## Featured Projects
 
-- **Golf Platform** (https://vngolf-portal.vnpay.vn) — Hệ thống CMS quản lý sân golf VNPAY, đang phục vụ Chí Linh, Sam Tuyền Lâm, Vinpearl Golf và nhiều sân khác. Stack: React, Golang, MySQL, Redis, Docker.
-- **Sổ Thu Chi** (https://apps.apple.com/us/app/s%E1%BB%95-thu-chi-c%C3%A1-nh%C3%A2n-chi-ti%C3%AAu/id6816637768?l=vi) — Ứng dụng iOS quản lý thu chi cá nhân trên App Store, local-first, có quét hoá đơn, widget, ngân sách và sổ chung gia đình. Stack: Swift, SwiftUI, SQLite, Golang, PostgreSQL.
-- **ToolNest** (https://toolnest.io.vn) — Website hơn 30 công cụ online miễn phí cho PDF, Base64, code, văn bản và thời gian, hỗ trợ tiếng Việt, tiếng Anh và tiếng Trung. Stack: Next.js, TypeScript, Golang, MySQL, Docker.
-- **Wedding Platform** (https://wixio-fe.vercel.app) — App tạo thiệp mời cưới online. Stack: Vue.js, Next.js, Golang, MySQL.
-- **Grid Bot Trading** — Desktop bot giao dịch crypto dạng lưới có tích hợp AI phân tích thị trường. Stack: Python, Electron, SQLite, OpenAI.
+- **[Golf Platform](https://huyphuong.dev/du-an/golf-platform)** (https://vngolf-portal.vnpay.vn) — Hệ thống CMS quản lý sân golf VNPAY, đang phục vụ Chí Linh, Sam Tuyền Lâm, Vinpearl Golf và nhiều sân khác. Stack: React, Golang, MySQL, Redis, Docker.
+- **[Sổ Thu Chi](https://huyphuong.dev/du-an/so-thu-chi)** (https://apps.apple.com/us/app/s%E1%BB%95-thu-chi-c%C3%A1-nh%C3%A2n-chi-ti%C3%AAu/id6816637768?l=vi) — Ứng dụng iOS quản lý thu chi cá nhân trên App Store, local-first, có quét hoá đơn, widget, ngân sách và sổ chung gia đình. Stack: Swift, SwiftUI, SQLite, Golang, PostgreSQL.
+- **[ToolNest](https://huyphuong.dev/du-an/toolnest)** (https://toolnest.io.vn) — Website hơn 30 công cụ online miễn phí cho PDF, Base64, code, văn bản và thời gian, hỗ trợ tiếng Việt, tiếng Anh và tiếng Trung. Stack: Next.js, TypeScript, Golang, MySQL, Docker.
+- **[My Wedding](https://huyphuong.dev/du-an/my-wedding)** (https://wixio-fe.vercel.app) — App tạo thiệp mời cưới online. Stack: Vue.js, Next.js, Golang, MySQL.
+- **[Grid Bot Trading](https://huyphuong.dev/du-an/grid-bot-trading)** — Desktop bot giao dịch crypto dạng lưới có tích hợp AI phân tích thị trường. Stack: Python, Electron, SQLite, OpenAI.
 - **AI Sub Video** — AI agent tự động thêm phụ đề và lồng tiếng cho video chuẩn Netflix. Stack: Python, AI, Docker.
 
 ## Kinh nghiệm làm việc
 
-- **2022 — Hiện tại**: Senior Full-stack Developer tại Caro Technology Solutions. Key member xây dựng nền tảng quản lý sân golf VNPAY.
+- **2022 — Hiện tại**: Senior Full-stack Developer tại Công ty cổ phần giải pháp công nghệ Caro (Caro Technology Solutions). Key member xây dựng nền tảng quản lý sân golf VNPAY.
 - **2020 — 2022**: Full-stack Developer tại VCCorp. Xây dựng e-commerce B2B với 1M+ SKU.
 - **2018 — 2020**: Junior Web Developer tại PADITECH Việt Nam. Phát triển 10+ website khách hàng.
 
@@ -86,7 +100,3 @@
 - Cá nhân cần landing page, portfolio, blog chuyên nghiệp.
 - Công ty muốn tích hợp AI vào sản phẩm có sẵn.
 - Khách hàng quốc tế tìm developer Việt Nam chất lượng cao, giá hợp lý.
-
-## Keywords
-
-freelancer Việt Nam, lập trình viên freelance, thuê developer fullstack, nhận làm website, nhận làm phần mềm, nhận làm app di động, freelance Next.js developer, freelance Golang developer, freelance iOS developer, freelance React Native developer, freelance Flutter developer, hire full-stack developer Vietnam, remote developer, AI integration freelancer, web development Vietnam.
