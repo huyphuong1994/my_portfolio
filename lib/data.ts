@@ -24,8 +24,8 @@ export const personal = {
     en: "Shipping web products end-to-end — from resilient backends to polished UIs.",
   } satisfies Bilingual,
   bio: {
-    vi: "Lập trình viên Full-stack với nhiều năm kinh nghiệm xây dựng các ứng dụng web hiệu năng cao. Thành thạo Python, Golang và PHP phía server; Vue, React và Next.js phía client. Luôn cầu tiến, chăm chỉ và không ngừng học hỏi — đặc biệt tận dụng AI để tăng tốc quy trình phát triển, review code và tự động hoá công việc lặp lại.",
-    en: "Full-stack engineer with years of hands-on experience shipping high-performance web applications. Comfortable across Python, Go and PHP on the server, and Vue, React and Next.js on the client. Always curious, always shipping — and leveraging AI heavily to move faster without sacrificing quality.",
+    vi: "Lập trình viên Full-stack với nhiều năm kinh nghiệm xây dựng các ứng dụng web hiệu năng cao. Thành thạo Python, Golang và PHP phía server; Vue, React và Next.js phía client. Làm app di động với Swift, React Native và Flutter. Luôn cầu tiến, chăm chỉ và không ngừng học hỏi — đặc biệt tận dụng AI để tăng tốc quy trình phát triển, review code và tự động hoá công việc lặp lại.",
+    en: "Full-stack engineer with years of hands-on experience shipping high-performance web applications. Comfortable across Python, Go and PHP on the server, and Vue, React and Next.js on the client. Builds mobile apps with Swift, React Native and Flutter. Always curious, always shipping — and leveraging AI heavily to move faster without sacrificing quality.",
   } satisfies Bilingual,
   location: {
     vi: "Hà Nội, Việt Nam",
@@ -92,8 +92,8 @@ export const navItems: NavItem[] = [
 
 export const heroStats: HeroStat[] = [
   { label: "years_of_exp", value: '"7+"', tone: "green" },
-  { label: "projects_shipped", value: "24", tone: "amber" },
-  { label: "stacks_mastered", value: "12", tone: "blue" },
+  { label: "projects_shipped", value: "26", tone: "amber" },
+  { label: "stacks_mastered", value: "15", tone: "blue" },
   { label: "coffee_per_day", value: "Infinity", tone: "purple" },
 ];
 
@@ -116,6 +116,11 @@ export const skills: Skill[] = [
   { name: "Nuxt.js", category: "frontend", level: 82, years: 5 },
   { name: "TypeScript", category: "frontend", level: 90, years: 7 },
   { name: "Tailwind CSS", category: "frontend", level: 94, years: 4 },
+
+  // Mobile
+  { name: "Swift / SwiftUI", category: "mobile", level: 80, years: 1 },
+  { name: "React Native", category: "mobile", level: 75, years: 1 },
+  { name: "Flutter", category: "mobile", level: 70, years: 1 },
 
   // Database
   { name: "PostgreSQL", category: "database", level: 88, years: 1 },
@@ -148,6 +153,10 @@ export const skillCategoryMeta: Record<
   frontend: {
     label: { vi: "Frontend", en: "Frontend" },
     dir: "src/frontend/",
+  },
+  mobile: {
+    label: { vi: "Ứng dụng di động", en: "Mobile" },
+    dir: "src/mobile/",
   },
   database: {
     label: { vi: "Cơ sở dữ liệu", en: "Database" },
@@ -206,6 +215,120 @@ export const projects: Project[] = [
         {
           vi: "Tích hợp thanh toán và xuất hoá đơn",
           en: "Integrated payments and invoicing",
+        },
+      ],
+    },
+  },
+  {
+    slug: "so_thu_chi",
+    title: "Sổ Thu Chi",
+    summary: {
+      vi: "Ứng dụng iOS quản lý thu chi cá nhân, đã lên App Store.",
+      en: "A personal expense tracker for iOS, live on the App Store.",
+    },
+    description: {
+      vi: "Ứng dụng ghi thu chi local-first: dữ liệu nằm ngay trên máy, dùng được không cần tài khoản hay mạng. " +
+          "Gõ nhanh kiểu người Việt như “cà phê 45k, taxi 1tr2”, quét hoá đơn, widget, báo cáo, ngân sách và sổ chung gia đình. " +
+          "Bản Pro mua một lần, đồng bộ nhiều thiết bị qua backend Golang tự xây.",
+      en: "A local-first expense tracker: data stays on the device, and it works without an account or internet. " +
+          "Type entries the Vietnamese way, like “cà phê 45k, taxi 1tr2”, scan receipts, and use widgets, reports, budgets and a shared family book. " +
+          "Pro is a one-time purchase and syncs devices through a custom Go backend.",
+    },
+    tags: ["Swift", "SwiftUI", "WidgetKit", "SQLite", "Golang", "PostgreSQL"],
+    role: { vi: "Solo Developer", en: "Solo Developer" },
+    year: "2026",
+    status: "shipped",
+    liveUrl:
+      "https://apps.apple.com/us/app/s%E1%BB%95-thu-chi-c%C3%A1-nh%C3%A2n-chi-ti%C3%AAu/id6816637768?l=vi",
+    liveLabel: { vi: "Tải trên App Store", en: "Get it on the App Store" },
+    featured: true,
+    caseStudy: {
+      slug: "so-thu-chi",
+      metaTitle: {
+        vi: "Sổ Thu Chi: ứng dụng iOS quản lý thu chi cá nhân",
+        en: "Sổ Thu Chi: Personal Expense Tracker for iOS",
+      },
+      metaDescription: {
+        vi: "Ứng dụng iOS quản lý thu chi trên App Store: gõ nhanh, quét hoá đơn, widget, ngân sách, sổ chung gia đình. Xây bằng Swift, SwiftUI, Golang và PostgreSQL.",
+        en: "An iOS expense tracker on the App Store with quick entry, receipt scanning, widgets, budgets and shared books. Built with Swift, SwiftUI, Go and PostgreSQL.",
+      },
+      features: [
+        {
+          vi: "Gõ nhiều khoản trong một câu, hiểu cách nói tiền của người Việt như 45k, 1tr2, 2 triệu",
+          en: "Log several entries in one sentence, with Vietnamese money shorthand like 45k and 1tr2",
+        },
+        {
+          vi: "Quét hoá đơn ngay trên máy, tự điền số tiền và ngày",
+          en: "On-device receipt scanning that fills in the amount and date",
+        },
+        {
+          vi: "Widget màn hình chính và màn hình khoá",
+          en: "Home Screen and Lock Screen widgets",
+        },
+        {
+          vi: "Báo cáo, ngân sách theo danh mục, nhiều ví và mục tiêu tiết kiệm",
+          en: "Reports, category budgets, multiple wallets and saving goals",
+        },
+        {
+          vi: "Sổ chung gia đình, tự chia đều khoản chi chung",
+          en: "Shared family book that splits shared expenses evenly",
+        },
+        {
+          vi: "Local-first với SQLite, đồng bộ nhiều thiết bị qua API Golang và PostgreSQL",
+          en: "Local-first with SQLite, plus multi-device sync through a Go and PostgreSQL API",
+        },
+      ],
+    },
+  },
+  {
+    slug: "toolnest",
+    title: "ToolNest",
+    summary: {
+      vi: "Bộ công cụ online miễn phí cho PDF, Base64, code, văn bản và thời gian.",
+      en: "Free online tools for PDF, Base64, code, text and time.",
+    },
+    description: {
+      vi: "Website hơn 30 công cụ online miễn phí theo phong cách terminal, không cần đăng ký và đa số chạy ngay trên trình duyệt. " +
+          "Hỗ trợ tiếng Việt, tiếng Anh và tiếng Trung, có trang quản trị công cụ, tự vận hành trên VPS bằng Docker.",
+      en: "A terminal-styled site with 30+ free online tools. No sign-up, and most tools run right in the browser. " +
+          "Available in Vietnamese, English and Chinese, with an admin panel for managing tools, and self-hosted on a VPS with Docker.",
+    },
+    tags: ["Next.js", "TypeScript", "Golang", "MySQL", "Docker", "Tailwind v4"],
+    role: { vi: "Solo Developer", en: "Solo Developer" },
+    year: "2026",
+    status: "shipped",
+    liveUrl: "https://toolnest.io.vn",
+    featured: true,
+    caseStudy: {
+      slug: "toolnest",
+      metaTitle: {
+        vi: "ToolNest: bộ công cụ online miễn phí",
+        en: "ToolNest: Free Online Tools",
+      },
+      metaDescription: {
+        vi: "Website hơn 30 công cụ online miễn phí cho PDF, Base64, code, văn bản và thời gian, hỗ trợ ba ngôn ngữ. Xây bằng Next.js, Golang, MySQL và Docker.",
+        en: "A site with 30+ free online tools for PDF, Base64, code, text and time, in three languages. Built with Next.js, Golang, MySQL and Docker.",
+      },
+      features: [
+        {
+          vi: "Hơn 30 công cụ cho PDF, Base64, code, văn bản và thời gian",
+          en: "30+ tools for PDF, Base64, code, text and time",
+        },
+        {
+          vi: "Không cần đăng ký, đa số công cụ xử lý ngay trên trình duyệt",
+          en: "No sign-up, and most tools run right in the browser",
+        },
+        {
+          vi: "Giao diện ba ngôn ngữ: tiếng Việt, tiếng Anh và tiếng Trung",
+          en: "Interface in three languages: Vietnamese, English and Chinese",
+        },
+        {
+          vi: "Trang quản trị để quản lý công cụ",
+          en: "Admin panel for managing tools",
+        },
+        {
+          vi: "Triển khai trên VPS với Docker Compose, Caddy và Cloudflare",
+          en: "Deployed on a VPS with Docker Compose, Caddy and Cloudflare",
         },
       ],
     },

@@ -1,6 +1,6 @@
 # Đào Huy Phương — Full-stack Developer & Freelancer
 
-> Lập trình viên Full-stack với 7+ năm kinh nghiệm, nhận làm website và phần mềm freelance theo yêu cầu cho doanh nghiệp, startup và cá nhân tại Việt Nam và quốc tế.
+> Lập trình viên Full-stack với 7+ năm kinh nghiệm, nhận làm website, app di động và phần mềm freelance theo yêu cầu cho doanh nghiệp, startup và cá nhân tại Việt Nam và quốc tế.
 
 ## Profile
 
@@ -23,6 +23,13 @@
 - Tối ưu SEO, Core Web Vitals, hiệu năng.
 - Responsive, đa ngôn ngữ, bảo mật chuẩn OWASP.
 
+### Phát triển App Di động (Mobile App Development)
+- App iOS native với Swift, SwiftUI.
+- App đa nền tảng iOS và Android với React Native hoặc Flutter.
+- Backend, REST API và đồng bộ dữ liệu cho app.
+- Widget, thông báo, mua trong app và quảng cáo.
+- Đưa app lên App Store và Google Play.
+
 ### Phát triển Phần mềm (Software Development)
 - Xây dựng SaaS, ứng dụng web phức tạp.
 - Microservices, REST API, GraphQL API.
@@ -44,6 +51,7 @@
 
 - **Backend**: Golang, Python (FastAPI/Django), Node.js, PHP/Laravel
 - **Frontend**: Next.js, React, Vue.js, Nuxt.js, TypeScript, Tailwind CSS
+- **Mobile**: Swift, SwiftUI, React Native, Flutter
 - **Database**: PostgreSQL, MySQL, Redis, MongoDB
 - **DevOps**: Docker, Kubernetes, GitHub Actions, Linux, Nginx
 - **AI/LLM**: OpenAI API, Claude API, Cursor, prompt engineering
@@ -52,6 +60,8 @@
 ## Featured Projects
 
 - **Golf Platform** (https://vngolf-portal.vnpay.vn) — Hệ thống CMS quản lý sân golf VNPAY, đang phục vụ Chí Linh, Sam Tuyền Lâm, Vinpearl Golf và nhiều sân khác. Stack: React, Golang, MySQL, Redis, Docker.
+- **Sổ Thu Chi** (https://apps.apple.com/us/app/s%E1%BB%95-thu-chi-c%C3%A1-nh%C3%A2n-chi-ti%C3%AAu/id6816637768?l=vi) — Ứng dụng iOS quản lý thu chi cá nhân trên App Store, local-first, có quét hoá đơn, widget, ngân sách và sổ chung gia đình. Stack: Swift, SwiftUI, SQLite, Golang, PostgreSQL.
+- **ToolNest** (https://toolnest.io.vn) — Website hơn 30 công cụ online miễn phí cho PDF, Base64, code, văn bản và thời gian, hỗ trợ tiếng Việt, tiếng Anh và tiếng Trung. Stack: Next.js, TypeScript, Golang, MySQL, Docker.
 - **Wedding Platform** (https://wixio-fe.vercel.app) — App tạo thiệp mời cưới online. Stack: Vue.js, Next.js, Golang, MySQL.
 - **Grid Bot Trading** — Desktop bot giao dịch crypto dạng lưới có tích hợp AI phân tích thị trường. Stack: Python, Electron, SQLite, OpenAI.
 - **AI Sub Video** — AI agent tự động thêm phụ đề và lồng tiếng cho video chuẩn Netflix. Stack: Python, AI, Docker.
@@ -71,7 +81,7 @@
 
 ## Phù hợp cho ai
 
-- Doanh nghiệp cần xây dựng website, phần mềm quản trị, hệ thống nội bộ.
+- Doanh nghiệp cần xây dựng website, app di động, phần mềm quản trị, hệ thống nội bộ.
 - Startup cần MVP nhanh, kiến trúc mở rộng tốt.
 - Cá nhân cần landing page, portfolio, blog chuyên nghiệp.
 - Công ty muốn tích hợp AI vào sản phẩm có sẵn.
@@ -79,4 +89,4 @@
 
 ## Keywords
 
-freelancer Việt Nam, lập trình viên freelance, thuê developer fullstack, nhận làm website, nhận làm phần mềm, freelance Next.js developer, freelance Golang developer, hire full-stack developer Vietnam, remote developer, AI integration freelancer, web development Vietnam.
+freelancer Việt Nam, lập trình viên freelance, thuê developer fullstack, nhận làm website, nhận làm phần mềm, nhận làm app di động, freelance Next.js developer, freelance Golang developer, freelance iOS developer, freelance React Native developer, freelance Flutter developer, hire full-stack developer Vietnam, remote developer, AI integration freelancer, web development Vietnam.

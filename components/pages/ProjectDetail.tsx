@@ -117,7 +117,7 @@ export function ProjectDetail({
                   className="mt-5 inline-flex items-center gap-1.5 text-sm text-[var(--color-term-green)] underline-offset-4 hover:underline"
                 >
                   <ExternalLink size={14} />
-                  {COPY.live[locale]}
+                  {project.liveLabel?.[locale] ?? COPY.live[locale]}
                 </a>
               )}
             </TerminalWindow>

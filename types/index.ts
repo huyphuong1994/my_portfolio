@@ -26,6 +26,7 @@ export interface NavItem {
 export type SkillCategory =
   | "backend"
   | "frontend"
+  | "mobile"
   | "database"
   | "devops"
   | "ai";
@@ -61,6 +62,8 @@ export interface Project {
   year: string;
   status: "shipped" | "in-progress" | "archived";
   liveUrl?: string;
+  /** Nhãn riêng cho nút liveUrl, ví dụ khi link trỏ tới App Store thay vì website. */
+  liveLabel?: Bilingual;
   githubUrl?: string;
   featured: boolean;
   /** Có giá trị thì dự án được tạo trang chi tiết riêng. */
@@ -82,7 +85,7 @@ export interface Service {
   intro: Bilingual;
   scope: Bilingual[];
   audience: Bilingual[];
-  /** Thành tích thực tế, lấy trực tiếp từ dữ liệu kinh nghiệm. */
+  /** Thành tích thực tế, lấy từ dữ liệu kinh nghiệm hoặc dự án đã phát hành. */
   proof: Bilingual[];
   /** Slug trong caseStudy của các dự án liên quan. */
   projectSlugs: string[];

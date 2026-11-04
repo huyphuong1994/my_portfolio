@@ -103,7 +103,7 @@ export function AboutSection() {
 
                 {/* Inline code mention */}
                 <div className="pt-2 text-sm text-[var(--color-fg-dim)]">
-                  <span className="text-[var(--color-fg-faint)]">//</span>{" "}
+                  <span className="text-[var(--color-fg-faint)]">{"//"}</span>{" "}
                   {locale === "vi"
                     ? "Đang tìm các cơ hội remote hoặc dự án thú vị — hãy "
                     : "Currently open to remote roles and exciting side-quests — say "}

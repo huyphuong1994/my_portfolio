@@ -58,7 +58,7 @@ export function SectionHeading({
 
       {description && (
         <p className="max-w-2xl pl-7 text-sm leading-relaxed text-[var(--color-fg-muted)] sm:text-base">
-          <span className="text-[var(--color-fg-faint)]">//</span> {description}
+          <span className="text-[var(--color-fg-faint)]">{"//"}</span> {description}
         </p>
       )}
     </motion.div>

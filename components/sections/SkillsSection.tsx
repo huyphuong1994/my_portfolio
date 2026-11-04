@@ -14,6 +14,7 @@ import {
   Cloud,
   Database,
   Server,
+  Smartphone,
   Sparkles,
 } from "lucide-react";
 import { skills, skillCategoryMeta } from "@/lib/data";
@@ -26,6 +27,7 @@ import { cn } from "@/lib/utils";
 const categoryIcon: Record<SkillCategory, typeof Server> = {
   backend: Server,
   frontend: Boxes,
+  mobile: Smartphone,
   database: Database,
   devops: Cloud,
   ai: Brain,
@@ -34,6 +36,7 @@ const categoryIcon: Record<SkillCategory, typeof Server> = {
 const categoryColor: Record<SkillCategory, string> = {
   backend: "text-[var(--color-term-green)]",
   frontend: "text-[var(--color-term-cyan)]",
+  mobile: "text-[var(--color-term-red)]",
   database: "text-[var(--color-term-amber)]",
   devops: "text-[var(--color-term-blue)]",
   ai: "text-[var(--color-term-purple)]",
@@ -42,6 +45,7 @@ const categoryColor: Record<SkillCategory, string> = {
 const categoryOrder: SkillCategory[] = [
   "backend",
   "frontend",
+  "mobile",
   "database",
   "devops",
   "ai",

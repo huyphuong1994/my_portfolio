@@ -10,7 +10,7 @@ import { personal } from "@/lib/data";
  */
 
 export const alt =
-  "Đào Huy Phương — Full-stack Developer & Freelancer · Nhận làm Website & Phần mềm";
+  "Đào Huy Phương — Full-stack Developer & Freelancer · Nhận làm Website, App & Phần mềm";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,11 +52,16 @@ async function loadGoogleFont(weight: 400 | 700, text: string) {
 
 export default async function Image() {
   const promptPath = "~/portfolio";
-  const services = ["web-development/", "software/", "ai-integration/"];
-  const stack = "Next.js · React · Vue · Golang · Laravel · Python";
+  const services = [
+    "web-development/",
+    "mobile-apps/",
+    "software/",
+    "ai-integration/",
+  ];
+  const stack = "Next.js · React · Vue · Golang · Laravel · Python · Swift";
   const tagline = "Full-stack Developer";
   const role = "Freelancer";
-  const cta = "Nhận làm Website & Phần mềm";
+  const cta = "Nhận làm Website, App & Phần mềm";
   const status = "Available for hire";
   const domain = "huyphuong.dev";
 
@@ -92,7 +97,7 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           backgroundColor: C.bg,
-          padding: "50px",
+          padding: "36px 50px",
           fontFamily: "JetBrains Mono",
           // Subtle scanline / grid background using two layered radial gradients.
           backgroundImage:
@@ -118,7 +123,7 @@ export default async function Image() {
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              padding: "16px 20px",
+              padding: "12px 20px",
               backgroundColor: "#0a0b0c",
               borderBottom: `1px solid ${C.border}`,
             }}
@@ -144,16 +149,17 @@ export default async function Image() {
             </div>
           </div>
 
-          {/* Terminal body */}
+          {/* Terminal body — khung cửa sổ có overflow: hidden, nên mọi khoảng cách
+              ở đây phải vừa chiều cao 630px, phần dư sẽ bị cắt mất mà không báo lỗi. */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               flex: 1,
-              padding: "44px 50px",
-              gap: "18px",
-              fontSize: 26,
-              lineHeight: 1.35,
+              padding: "28px 44px",
+              gap: "8px",
+              fontSize: 24,
+              lineHeight: 1.3,
               color: C.fg,
             }}
           >
@@ -161,18 +167,18 @@ export default async function Image() {
             <Prompt path={promptPath} command="whoami" />
             <div style={{ display: "flex", alignItems: "center", marginLeft: "20px" }}>
               <span style={{ color: C.cyan, marginRight: "12px" }}>{">"}</span>
-              <span style={{ fontSize: 64, fontWeight: 700, color: C.fg }}>
+              <span style={{ fontSize: 56, fontWeight: 700, color: C.fg }}>
                 {personal.name}
               </span>
             </div>
-            <div style={{ display: "flex", marginLeft: "20px", fontSize: 28 }}>
+            <div style={{ display: "flex", marginLeft: "20px", fontSize: 26 }}>
               <span style={{ color: C.cyan, marginRight: "12px" }}>{">"}</span>
               <span style={{ color: C.purple, fontWeight: 700 }}>{tagline}</span>
               <span style={{ color: C.fgDim, margin: "0 12px" }}>·</span>
               <span style={{ color: C.amber, fontWeight: 700 }}>{role}</span>
             </div>
 
-            <div style={{ height: 12, display: "flex" }} />
+            <div style={{ height: 8, display: "flex" }} />
 
             {/* ls services */}
             <Prompt path={promptPath} command="ls services/" />
@@ -192,7 +198,7 @@ export default async function Image() {
               ))}
             </div>
 
-            <div style={{ height: 12, display: "flex" }} />
+            <div style={{ height: 8, display: "flex" }} />
 
             {/* cat stack */}
             <Prompt path={promptPath} command="cat stack.txt" />
@@ -230,7 +236,7 @@ export default async function Image() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingTop: 22,
+            paddingTop: 16,
             color: C.fgDim,
             fontSize: 22,
           }}

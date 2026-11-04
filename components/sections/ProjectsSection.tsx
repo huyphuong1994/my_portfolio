@@ -39,7 +39,7 @@ const statusConfig: Record<
 };
 
 export function ProjectsSection() {
-  const { t, locale } = useLanguage();
+  const { locale } = useLanguage();
 
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
@@ -234,7 +234,8 @@ function ProjectCard({
               className="inline-flex items-center gap-1.5 text-xs text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-term-green)]"
             >
               <ExternalLink size={12} />
-              {locale === "vi" ? "Xem trực tiếp" : "Live demo"}
+              {project.liveLabel?.[locale] ??
+                (locale === "vi" ? "Xem trực tiếp" : "Live demo")}
             </a>
           )}
           {project.githubUrl && (

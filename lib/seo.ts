@@ -19,12 +19,12 @@ const HOME_COPY: Record<Locale, { title: string; description: string }> = {
   vi: {
     title: "Đào Huy Phương · Full-stack Developer Freelancer Việt Nam",
     description:
-      "Full-stack Developer freelance, 7+ năm kinh nghiệm. Nhận làm website, phần mềm, tích hợp AI. Next.js, React, Golang, Laravel. Liên hệ báo giá ngay.",
+      "Full-stack Developer freelance, 7+ năm kinh nghiệm. Nhận làm website, app di động, phần mềm, tích hợp AI. Next.js, React, Golang, Laravel. Liên hệ báo giá ngay.",
   },
   en: {
     title: "Đào Huy Phương · Freelance Full-stack Developer in Vietnam",
     description:
-      "Freelance full-stack developer with 7+ years of experience. Websites, custom software and AI integration with Next.js, React, Golang and Laravel.",
+      "Freelance full-stack developer with 7+ years of experience. Websites, mobile apps, custom software and AI integration with Next.js, React, Golang and Laravel.",
   },
 };
 
@@ -50,6 +50,10 @@ const KEYWORDS = [
   "thuê coder freelance",
   "thuê người làm web",
   "viết app theo yêu cầu",
+  "nhận làm app di động",
+  "thuê làm app iOS",
+  "phát triển app React Native",
+  "phát triển app Flutter",
   "làm web bán hàng",
   "làm website công ty",
   "làm website doanh nghiệp",
@@ -64,6 +68,10 @@ const KEYWORDS = [
   "freelance React developer",
   "freelance Golang developer",
   "freelance Laravel developer",
+  "freelance mobile app developer",
+  "freelance iOS developer",
+  "freelance React Native developer",
+  "freelance Flutter developer",
   "remote full-stack developer",
   // Tech
   "Next.js Developer",
@@ -72,6 +80,9 @@ const KEYWORDS = [
   "Golang Developer",
   "Laravel Developer",
   "Python Developer",
+  "Swift Developer",
+  "React Native Developer",
+  "Flutter Developer",
   "TypeScript",
   "Tailwind CSS",
   "Full-stack Developer",
@@ -232,6 +243,8 @@ export function homeJsonLd(locale: Locale) {
             "Web Development",
             "Software Development",
             "Full-stack Development",
+            "Mobile App Development",
+            "iOS Development",
             "Next.js",
             "React",
             "Vue.js",
@@ -241,6 +254,10 @@ export function homeJsonLd(locale: Locale) {
             "Laravel",
             "TypeScript",
             "Tailwind CSS",
+            "Swift",
+            "SwiftUI",
+            "React Native",
+            "Flutter",
             "PostgreSQL",
             "MySQL",
             "Redis",

@@ -6,7 +6,8 @@ const [caro, vccorp, paditech] = experiences;
 /**
  * Nội dung các trang dịch vụ. Chỉ dùng thông tin đã công khai trong portfolio
  * và llms.txt; phần `proof` tham chiếu thẳng tới dữ liệu kinh nghiệm để số liệu
- * luôn khớp với trang chủ.
+ * luôn khớp với trang chủ. Riêng dịch vụ mobile, `proof` lấy từ dự án Sổ Thu Chi
+ * vì các vị trí đã làm chưa có thành tích về app.
  */
 export const services: Service[] = [
   {
@@ -66,7 +67,7 @@ export const services: Service[] = [
       },
     ],
     proof: [paditech.highlights[0], paditech.highlights[1], vccorp.highlights[0]],
-    projectSlugs: ["golf-platform", "my-wedding"],
+    projectSlugs: ["golf-platform", "my-wedding", "toolnest"],
     stack: [
       "Next.js",
       "React",
@@ -75,6 +76,94 @@ export const services: Service[] = [
       "TypeScript",
       "Tailwind CSS",
       "Laravel",
+    ],
+  },
+  {
+    key: "mobile",
+    slug: { vi: "phat-trien-app-di-dong", en: "mobile-app-development" },
+    serviceType: "Mobile App Development",
+    name: {
+      vi: "Phát triển App Di động theo yêu cầu",
+      en: "Custom Mobile App Development",
+    },
+    summary: {
+      vi: "App iOS native bằng Swift, app đa nền tảng bằng React Native hoặc Flutter, kèm backend và đưa app lên store.",
+      en: "Native iOS apps in Swift, cross-platform apps with React Native or Flutter, plus the backend and store release.",
+    },
+    metaTitle: {
+      vi: "Phát triển app di động iOS & Android theo yêu cầu",
+      en: "Custom iOS & Android App Development",
+    },
+    metaDescription: {
+      vi: "Nhận làm app di động theo yêu cầu: iOS native với Swift, đa nền tảng iOS và Android với React Native hoặc Flutter, kèm backend và đưa app lên store.",
+      en: "Custom mobile apps: native iOS with Swift, cross-platform iOS and Android with React Native or Flutter, plus the backend, data sync and store release.",
+    },
+    intro: {
+      vi: "Nhận làm app di động cho doanh nghiệp, startup và cá nhân: iOS native bằng Swift, hoặc đa nền tảng iOS và Android bằng React Native, Flutter. Tôi đã tự xây và đưa Sổ Thu Chi lên App Store, từ giao diện SwiftUI, widget, mua trong app đến backend đồng bộ bằng Golang, nên có thể nhận trọn gói cả app lẫn server.",
+      en: "I build mobile apps for businesses, startups and individuals: native iOS with Swift, or cross-platform iOS and Android with React Native or Flutter. I built Sổ Thu Chi and shipped it to the App Store myself, from the SwiftUI interface, widgets and in-app purchase to the Go sync backend, so I can take on both the app and the server.",
+    },
+    scope: [
+      {
+        vi: "App iOS native với Swift, SwiftUI",
+        en: "Native iOS apps with Swift and SwiftUI",
+      },
+      {
+        vi: "App đa nền tảng iOS và Android với React Native hoặc Flutter",
+        en: "Cross-platform iOS and Android apps with React Native or Flutter",
+      },
+      {
+        vi: "Backend, REST API và đồng bộ dữ liệu cho app",
+        en: "Backend, REST APIs and data sync for your app",
+      },
+      {
+        vi: "Widget, thông báo, mua trong app và quảng cáo",
+        en: "Widgets, notifications, in-app purchases and ads",
+      },
+      {
+        vi: "Đưa app lên App Store và Google Play",
+        en: "Publishing to the App Store and Google Play",
+      },
+    ],
+    audience: [
+      {
+        vi: "Doanh nghiệp cần app cho khách hàng hoặc nhân viên",
+        en: "Businesses that need an app for customers or staff",
+      },
+      {
+        vi: "Startup cần MVP nhanh trên cả iOS và Android",
+        en: "Startups that need a fast MVP on both iOS and Android",
+      },
+      {
+        vi: "Cá nhân có ý tưởng app muốn đưa lên store",
+        en: "Individuals with an app idea they want on the stores",
+      },
+      {
+        vi: "Khách hàng quốc tế tìm developer tại Việt Nam",
+        en: "International clients looking for a developer in Vietnam",
+      },
+    ],
+    proof: [
+      {
+        vi: "Một mình xây và phát hành Sổ Thu Chi trên App Store, từ app iOS đến backend.",
+        en: "Built and released Sổ Thu Chi on the App Store solo, from the iOS app to the backend.",
+      },
+      {
+        vi: "Kiến trúc local-first: SQLite trên máy, đồng bộ nhiều thiết bị qua API Golang và PostgreSQL.",
+        en: "Local-first architecture: on-device SQLite with multi-device sync through a Go and PostgreSQL API.",
+      },
+      {
+        vi: "Tích hợp WidgetKit, in-app purchase, quảng cáo AdMob và đăng nhập bằng Apple.",
+        en: "Integrated WidgetKit, in-app purchase, AdMob ads and Sign in with Apple.",
+      },
+    ],
+    projectSlugs: ["so-thu-chi"],
+    stack: [
+      "Swift",
+      "SwiftUI",
+      "React Native",
+      "Flutter",
+      "Golang",
+      "PostgreSQL",
     ],
   },
   {
@@ -134,7 +223,7 @@ export const services: Service[] = [
       },
     ],
     proof: [caro.highlights[1], vccorp.highlights[1], vccorp.highlights[2]],
-    projectSlugs: ["golf-platform", "grid-bot-trading"],
+    projectSlugs: ["golf-platform", "grid-bot-trading", "toolnest"],
     stack: [
       "Golang",
       "Python",

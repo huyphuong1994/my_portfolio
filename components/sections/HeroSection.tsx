@@ -116,8 +116,8 @@ export function HeroSection() {
             </span>
             <span className="text-[var(--color-term-green)]">
               {locale === "vi"
-                ? "Nhận dự án mới · Q2/2026"
-                : "Taking new projects · Q2/2026"}
+                ? "Nhận dự án mới · Q4/2026"
+                : "Taking new projects · Q4/2026"}
             </span>
           </motion.div>
 
@@ -154,8 +154,8 @@ export function HeroSection() {
             {/* Phụ đề hiển thị cho cả người đọc lẫn bot, tránh rủi ro hidden text */}
             <span className="mt-4 block text-sm font-medium leading-snug tracking-normal text-[var(--color-fg-muted)] sm:text-base">
               {locale === "vi"
-                ? "Full-stack Developer Freelancer Việt Nam · Nhận làm website, phần mềm & tích hợp AI"
-                : "Freelance Full-stack Developer in Vietnam · Websites, software & AI integration"}
+                ? "Full-stack Developer Freelancer Việt Nam · Nhận làm website, app di động, phần mềm & tích hợp AI"
+                : "Freelance Full-stack Developer in Vietnam · Websites, mobile apps, software & AI integration"}
             </span>
           </h1>
 
@@ -166,7 +166,7 @@ export function HeroSection() {
             transition={{ delay: 0.3, duration: 0.4 }}
             className="mb-5 flex h-8 items-center text-lg font-medium sm:text-xl"
           >
-            <span className="text-[var(--color-fg-dim)]">//</span>
+            <span className="text-[var(--color-fg-dim)]">{"//"}</span>
             <span className="ml-2 text-[var(--color-term-amber)]">{typed}</span>
             <span className="ml-0.5 inline-block h-5 w-[2px] animate-pulse bg-[var(--color-term-green)]" />
           </motion.div>
@@ -233,7 +233,7 @@ export function HeroSection() {
                   </span>
                 </div>
                 <div className="text-[11px] text-[var(--color-fg-dim)]">
-                  // {stat.label}
+                  {"//"} {stat.label}
                 </div>
               </div>
             ))}
@@ -356,7 +356,7 @@ function CodePreview({ locale }: { locale: "vi" | "en" }) {
           <Token op>:</Token> <Token bool>true</Token>
           <Token op>,</Token>{" "}
           <Token comment>
-            // {locale === "vi" ? "dùng AI mỗi ngày" : "used every day"}
+            {"//"} {locale === "vi" ? "dùng AI mỗi ngày" : "used every day"}
           </Token>
         </CodeLine>
         <CodeLine n={9}>
