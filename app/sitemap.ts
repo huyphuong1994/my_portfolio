@@ -1,14 +1,7 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_LAST_MODIFIED, SITE_URL } from "@/lib/site";
 
+// Bỏ changeFrequency/priority vì Google bỏ qua hai trường này.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    {
-      url: SITE_URL,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return [{ url: SITE_URL, lastModified: SITE_LAST_MODIFIED }];
 }

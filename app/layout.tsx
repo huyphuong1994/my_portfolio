@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { personal } from "@/lib/data";
-import { SITE_URL } from "@/lib/site";
+import { SITE_LAST_MODIFIED, SITE_URL } from "@/lib/site";
 
 /**
  * JetBrains Mono — our single typeface.
@@ -17,7 +17,7 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_NAME = "Đào Huy Phương — Full-stack Developer & Freelancer";
+const SITE_NAME = "Đào Huy Phương";
 const SITE_TITLE =
   "Đào Huy Phương · Full-stack Developer Freelancer Việt Nam";
 const SITE_DESCRIPTION =
@@ -83,18 +83,14 @@ export const metadata: Metadata = {
   creator: personal.name,
   publisher: personal.name,
   category: "technology",
+  // Chỉ khai báo hreflang khi mỗi ngôn ngữ có URL riêng. Tiếng Anh hiện được
+  // đổi phía client trên cùng URL nên crawler chỉ thấy bản tiếng Việt.
   alternates: {
     canonical: "/",
-    languages: {
-      "vi-VN": "/",
-      "en-US": "/",
-      "x-default": "/",
-    },
   },
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    alternateLocale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
     title: SITE_TITLE,
@@ -141,121 +137,120 @@ export const viewport: Viewport = {
 };
 
 /**
- * Schema.org JSON-LD — graph linking Person + ProfessionalService so Google
- * Rich Results, Knowledge Panel, and AI assistants understand both who I am
- * and what I offer. Two nodes referenced via @id keep the relationship
- * explicit (provider <-> services).
+ * Schema.org JSON-LD — ProfilePage bọc Person, kèm các Service và WebSite.
+ * Person lồng trực tiếp trong mainEntity theo đúng ví dụ của Google; các node
+ * khác trỏ về nó qua @id.
  */
-const postalAddress = { "@type": "PostalAddress", ...personal.address };
+const PERSON_ID = `${SITE_URL}#person`;
+const WEBSITE_ID = `${SITE_URL}#website`;
+
+const services = [
+  {
+    slug: "web",
+    name: "Thiết kế & phát triển Website theo yêu cầu",
+    serviceType: "Web Development",
+    description:
+      "Nhận làm website cho doanh nghiệp, startup, cá nhân: landing page, web bán hàng, CMS, hệ thống quản trị nội bộ. Tối ưu SEO, tốc độ và bảo mật.",
+  },
+  {
+    slug: "software",
+    name: "Phát triển Phần mềm & SaaS theo yêu cầu",
+    serviceType: "Software Development",
+    description:
+      "Xây dựng phần mềm SaaS, ứng dụng nội bộ, microservices, REST/GraphQL API. Migration legacy, tối ưu performance.",
+  },
+  {
+    slug: "ai",
+    name: "Tích hợp AI & Automation",
+    serviceType: "AI Integration",
+    description:
+      "Tích hợp OpenAI/Claude vào sản phẩm: chatbot, AI agent, automation workflow, content generation, intelligent search.",
+  },
+];
+
+const serviceId = (slug: string) => `${SITE_URL}#service-${slug}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Person",
-      "@id": `${SITE_URL}#person`,
-      name: personal.name,
-      alternateName: ["Dao Huy Phuong", "huyphuong"],
-      jobTitle: "Full-stack Developer & Freelancer",
-      description: SITE_DESCRIPTION,
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}#profile`,
       url: SITE_URL,
-      image: `${SITE_URL}/opengraph-image`,
-      email: `mailto:${personal.email}`,
-      telephone: personal.phoneE164,
-      sameAs: [personal.github],
-      address: postalAddress,
-      knowsLanguage: ["vi", "en"],
-      knowsAbout: [
-        "Web Development",
-        "Software Development",
-        "Full-stack Development",
-        "Next.js",
-        "React",
-        "Vue.js",
-        "Golang",
-        "Python",
-        "PHP",
-        "Laravel",
-        "TypeScript",
-        "Tailwind CSS",
-        "PostgreSQL",
-        "MySQL",
-        "Redis",
-        "Docker",
-        "Kubernetes",
-        "Microservices",
-        "REST API",
-        "GraphQL",
-        "OpenAI",
-        "AI Integration",
-        "Prompt Engineering",
-      ],
-      makesOffer: [
-        { "@id": `${SITE_URL}#service-web` },
-        { "@id": `${SITE_URL}#service-software` },
-        { "@id": `${SITE_URL}#service-ai` },
-      ],
-      worksFor: {
-        "@type": "Organization",
-        name: "Caro Technology Solutions",
+      name: SITE_TITLE,
+      inLanguage: "vi-VN",
+      dateModified: SITE_LAST_MODIFIED,
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: personal.name,
+        alternateName: ["Dao Huy Phuong", "huyphuong"],
+        jobTitle: "Full-stack Developer & Freelancer",
+        description: SITE_DESCRIPTION,
+        url: SITE_URL,
+        image: `${SITE_URL}/opengraph-image`,
+        email: `mailto:${personal.email}`,
+        telephone: personal.phoneE164,
+        sameAs: [personal.github],
+        address: { "@type": "PostalAddress", ...personal.address },
+        knowsLanguage: ["vi", "en"],
+        knowsAbout: [
+          "Web Development",
+          "Software Development",
+          "Full-stack Development",
+          "Next.js",
+          "React",
+          "Vue.js",
+          "Golang",
+          "Python",
+          "PHP",
+          "Laravel",
+          "TypeScript",
+          "Tailwind CSS",
+          "PostgreSQL",
+          "MySQL",
+          "Redis",
+          "Docker",
+          "Kubernetes",
+          "Microservices",
+          "REST API",
+          "GraphQL",
+          "OpenAI",
+          "AI Integration",
+          "Prompt Engineering",
+        ],
+        // makesOffer yêu cầu kiểu Offer, nên bọc từng Service trong một Offer.
+        makesOffer: services.map(({ slug }) => ({
+          "@type": "Offer",
+          itemOffered: { "@id": serviceId(slug) },
+        })),
+        worksFor: {
+          "@type": "Organization",
+          name: "Caro Technology Solutions",
+        },
       },
     },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}#service-web`,
-      name: "Thiết kế & phát triển Website theo yêu cầu",
-      description:
-        "Nhận làm website cho doanh nghiệp, startup, cá nhân: landing page, web bán hàng, CMS, hệ thống quản trị nội bộ. Tối ưu SEO, tốc độ và bảo mật.",
-      provider: { "@id": `${SITE_URL}#person` },
+    ...services.map(({ slug, name, serviceType, description }) => ({
+      "@type": "Service",
+      "@id": serviceId(slug),
+      name,
+      serviceType,
+      description,
+      provider: { "@id": PERSON_ID },
       areaServed: ["VN", "Worldwide"],
-      availableLanguage: ["vi", "en"],
-      serviceType: "Web Development",
       url: `${SITE_URL}#contact`,
-      telephone: personal.phoneE164,
-      priceRange: "$$",
-      image: `${SITE_URL}/opengraph-image`,
-      address: postalAddress,
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}#service-software`,
-      name: "Phát triển Phần mềm & SaaS theo yêu cầu",
-      description:
-        "Xây dựng phần mềm SaaS, ứng dụng nội bộ, microservices, REST/GraphQL API. Migration legacy, tối ưu performance.",
-      provider: { "@id": `${SITE_URL}#person` },
-      areaServed: ["VN", "Worldwide"],
-      availableLanguage: ["vi", "en"],
-      serviceType: "Software Development",
-      url: `${SITE_URL}#contact`,
-      telephone: personal.phoneE164,
-      priceRange: "$$",
-      image: `${SITE_URL}/opengraph-image`,
-      address: postalAddress,
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}#service-ai`,
-      name: "Tích hợp AI & Automation",
-      description:
-        "Tích hợp OpenAI/Claude vào sản phẩm: chatbot, AI agent, automation workflow, content generation, intelligent search.",
-      provider: { "@id": `${SITE_URL}#person` },
-      areaServed: ["VN", "Worldwide"],
-      availableLanguage: ["vi", "en"],
-      serviceType: "AI Integration",
-      url: `${SITE_URL}#contact`,
-      telephone: personal.phoneE164,
-      priceRange: "$$",
-      image: `${SITE_URL}/opengraph-image`,
-      address: postalAddress,
-    },
+    })),
     {
       "@type": "WebSite",
-      "@id": `${SITE_URL}#website`,
+      "@id": WEBSITE_ID,
       url: SITE_URL,
       name: SITE_NAME,
+      // Theo thứ tự ưu tiên; tên miền viết thường đặt cuối theo khuyến nghị.
+      alternateName: ["Dao Huy Phuong", "huyphuong.dev"],
       description: SITE_DESCRIPTION,
-      inLanguage: ["vi-VN", "en-US"],
-      publisher: { "@id": `${SITE_URL}#person` },
+      inLanguage: "vi-VN",
+      publisher: { "@id": PERSON_ID },
     },
   ],
 };
@@ -271,7 +266,9 @@ export default function RootLayout({
         {/* JSON-LD for Google Rich Results & AI assistants */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)] antialiased">

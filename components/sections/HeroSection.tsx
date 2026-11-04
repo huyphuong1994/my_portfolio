@@ -134,12 +134,9 @@ export function HeroSection() {
           </motion.div>
 
           {/* Main title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.6 }}
-            className="mb-3 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
-          >
+          {/* Thẻ h1 thường, không dùng motion: đây là phần tử LCP nên phải hiện
+              ngay từ HTML của server thay vì chờ JS hydrate để bỏ opacity:0. */}
+          <h1 className="mb-3 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             <span
               aria-hidden="true"
               className="mr-3 text-[var(--color-term-green)] glow-green"
@@ -154,11 +151,13 @@ export function HeroSection() {
               {personal.name.split(" ").slice(2).join(" ")}
             </span>
             <span aria-hidden="true" className="ml-2 text-[var(--color-term-green)]">.</span>
-            {/* SEO: keyword-rich suffix — hidden visually, read by bots and screen readers */}
-            <span className="sr-only">
-              {" "}— Full-stack Developer Freelancer Việt Nam · Nhận làm website, phần mềm & tích hợp AI
+            {/* Phụ đề hiển thị cho cả người đọc lẫn bot, tránh rủi ro hidden text */}
+            <span className="mt-4 block text-sm font-medium leading-snug tracking-normal text-[var(--color-fg-muted)] sm:text-base">
+              {locale === "vi"
+                ? "Full-stack Developer Freelancer Việt Nam · Nhận làm website, phần mềm & tích hợp AI"
+                : "Freelance Full-stack Developer in Vietnam · Websites, software & AI integration"}
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Typed role — changes every few seconds */}
           <motion.div
