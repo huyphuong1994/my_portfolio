@@ -217,6 +217,61 @@ export const projects: Project[] = [
           en: "Integrated payments and invoicing",
         },
       ],
+      problem: {
+        vi: "Một ngày vận hành sân golf có rất nhiều việc chạy song song: nhận đặt giờ chơi, xếp flight ra sân, phân công caddie và xe buggy, bán và áp dụng voucher, thu tiền rồi xuất hoá đơn. Nếu mỗi việc nằm ở một công cụ riêng, quầy lễ tân và bộ phận điều hành (GO) rất dễ lệch thông tin, nhất là vào giờ cao điểm cuối tuần. Với chuỗi có nhiều sân, việc gom số liệu để quản lý còn khó hơn.",
+        en: "A single day at a golf course runs many jobs in parallel: taking tee time bookings, sending flights out, assigning caddies and buggies, selling and redeeming vouchers, collecting payment and issuing invoices. When each job lives in a separate tool, the front desk and the operations team (GO) easily fall out of sync, especially during weekend peaks. For a chain with several courses, pulling the numbers together is even harder.",
+      },
+      solution: [
+        {
+          vi: "Golf Platform gom các nghiệp vụ đó vào một hệ thống CMS dùng chung cho sân golf, nằm trong nền tảng quản lý sân golf của VNPAY. Tôi tham gia từ năm 2022 với vai trò Full-stack Developer và là một trong các thành viên chính xây dựng nền tảng.",
+          en: "Golf Platform brings those jobs into one shared CMS for golf courses, as part of VNPAY's golf course management platform. I joined in 2022 as a full-stack developer and was one of the key members building the platform.",
+        },
+        {
+          vi: "Lễ tân, bộ phận điều hành và quản lý sân làm việc trên cùng một dữ liệu: lịch đặt chỗ, trạng thái flight, caddie, buggy, voucher và thanh toán. Hoá đơn được xuất ngay trong hệ thống thay vì làm tay ở một phần mềm khác.",
+          en: "The front desk, operations and course management all work from the same data: bookings, flight status, caddies, buggies, vouchers and payments. Invoices are issued inside the system instead of by hand in separate software.",
+        },
+        {
+          vi: "Hệ thống đang được nhiều sân golf lớn sử dụng, trong đó có sân Chí Linh, sân Sam Tuyền Lâm, hệ thống sân golf của Vinpearl và nhiều sân khác.",
+          en: "The system is in use at many large golf courses, including Chi Linh, Sam Tuyen Lam, the Vinpearl golf courses and others.",
+        },
+      ],
+      stack: [
+        {
+          name: "React.js",
+          role: {
+            vi: "Giao diện quản trị cho lễ tân, điều hành và quản lý sân",
+            en: "Admin interface for the front desk, operations and course managers",
+          },
+        },
+        {
+          name: "Golang",
+          role: {
+            vi: "Backend API xử lý booking, điều hành flight, voucher và thanh toán",
+            en: "Backend API for bookings, flight operations, vouchers and payments",
+          },
+        },
+        {
+          name: "MySQL",
+          role: {
+            vi: "Lưu dữ liệu nghiệp vụ của các sân",
+            en: "Stores each course's operational data",
+          },
+        },
+        {
+          name: "Redis",
+          role: {
+            vi: "Cache cho dữ liệu cần đọc nhanh",
+            en: "Cache for data that needs fast reads",
+          },
+        },
+        {
+          name: "Docker",
+          role: {
+            vi: "Đóng gói và triển khai các dịch vụ",
+            en: "Packages and deploys the services",
+          },
+        },
+      ],
     },
   },
   {
@@ -278,6 +333,97 @@ export const projects: Project[] = [
           en: "Local-first with SQLite, plus multi-device sync through a Go and PostgreSQL API",
         },
       ],
+      problem: {
+        vi: "Ghi chép chi tiêu chỉ có ích khi làm đều đặn mỗi ngày, nhưng nhiều ứng dụng bắt tạo tài khoản, liên kết ngân hàng hoặc trả phí hằng tháng, và nhập một khoản phải qua nhiều bước. Người Việt lại quen ghi tiền kiểu “45k”, “1tr2”, “2 triệu”, cách viết mà các ứng dụng nước ngoài không hiểu. Gia đình muốn chung một sổ cũng thường phải chuyển sang bảng tính.",
+        en: "Tracking spending only helps if you do it every day, yet many apps demand an account, a bank link or a monthly fee, and logging one entry takes several steps. Vietnamese users also write amounts like “45k”, “1tr2” or “2 triệu”, which foreign apps do not understand. Families who want one shared book often end up in a spreadsheet.",
+      },
+      solution: [
+        {
+          vi: "Sổ Thu Chi đi theo hướng local-first: dữ liệu lưu bằng SQLite ngay trên iPhone, dùng được không cần tài khoản hay mạng, không liên kết ngân hàng và không đọc tin nhắn. Ứng dụng khoá được bằng Face ID, Touch ID hoặc mật mã.",
+          en: "Sổ Thu Chi is local-first: data is stored with SQLite on the iPhone, it works without an account or a connection, and it never links a bank or reads your messages. The app can be locked with Face ID, Touch ID or a passcode.",
+        },
+        {
+          vi: "Ô nhập nhanh nhận nhiều khoản trong một câu như “cà phê 45k, taxi 1tr2”, tách thành từng khoản và tự đoán danh mục. Khi ngại gõ, người dùng chụp hoá đơn, ứng dụng đọc tổng tiền và ngày ngay trên máy rồi điền sẵn để kiểm tra lại.",
+          en: "The quick-entry box accepts several items in one sentence, such as “cà phê 45k, taxi 1tr2”, splits them into separate entries and guesses the category. When typing feels like too much, users photograph a receipt and the app reads the total and date on the device, then fills them in for review.",
+        },
+        {
+          vi: "Ngoài nhập liệu còn có lịch thu chi theo ngày, báo cáo tháng và năm, ngân sách theo danh mục có cảnh báo, nhiều ví, mục tiêu tiết kiệm, khoản định kỳ và widget màn hình chính, màn hình khoá.",
+          en: "Beyond entry, the app has a daily calendar, monthly and yearly reports, category budgets with alerts, multiple wallets, saving goals, recurring entries, and Home Screen and Lock Screen widgets.",
+        },
+        {
+          vi: "Bản Pro mua một lần, không thuê bao: bỏ quảng cáo, đồng bộ nhiều iPhone mà không phụ thuộc iCloud, sổ chung gia đình tối đa 5 thành viên và xuất Excel, PDF. Phần đồng bộ chạy qua API Golang và PostgreSQL do tôi tự xây, đăng nhập bằng Apple hoặc email. Ứng dụng lên App Store từ tháng 10/2026.",
+          en: "Pro is a one-time purchase with no subscription: no ads, sync across iPhones without relying on iCloud, shared family books for up to 5 members, and Excel and PDF export. Sync runs through a Go and PostgreSQL API I built myself, with Apple or email sign-in. The app has been on the App Store since October 2026.",
+        },
+      ],
+      stack: [
+        {
+          name: "Swift / SwiftUI",
+          role: {
+            vi: "Giao diện và logic của ứng dụng iOS",
+            en: "The iOS app's interface and logic",
+          },
+        },
+        {
+          name: "WidgetKit",
+          role: {
+            vi: "Widget lịch tháng, tổng tháng và thêm nhanh trên màn hình chính, màn hình khoá",
+            en: "Month calendar, month total and quick-add widgets on the Home Screen and Lock Screen",
+          },
+        },
+        {
+          name: "SQLite",
+          role: {
+            vi: "Lưu dữ liệu ngay trên máy, dùng được khi không có mạng",
+            en: "On-device storage that works offline",
+          },
+        },
+        {
+          name: "Golang",
+          role: {
+            vi: "API đồng bộ nhiều thiết bị và sổ chung cho bản Pro",
+            en: "API for multi-device sync and shared books in Pro",
+          },
+        },
+        {
+          name: "PostgreSQL",
+          role: {
+            vi: "Lưu dữ liệu đồng bộ phía máy chủ",
+            en: "Server-side storage for synced data",
+          },
+        },
+      ],
+      faq: [
+        {
+          question: {
+            vi: "Sổ Thu Chi có miễn phí không?",
+            en: "Is Sổ Thu Chi free?",
+          },
+          answer: {
+            vi: "Có. Bản miễn phí đã có nhập liệu, quét hoá đơn, lịch, báo cáo và ngân sách, kèm một banner quảng cáo nhỏ. Bản Pro mua một lần để bỏ quảng cáo, đồng bộ nhiều thiết bị, dùng sổ chung và xuất Excel, PDF.",
+            en: "Yes. The free version includes entry, receipt scanning, the calendar, reports and budgets, with one small banner ad. Pro is a one-time purchase that removes ads and adds multi-device sync, shared books and Excel and PDF export.",
+          },
+        },
+        {
+          question: {
+            vi: "Dữ liệu thu chi có bị gửi lên máy chủ không?",
+            en: "Is my data sent to a server?",
+          },
+          answer: {
+            vi: "Không, trừ khi bạn bật đồng bộ ở bản Pro. Dữ liệu nằm trên iPhone; khi bật đồng bộ, dữ liệu đi qua kết nối mã hoá.",
+            en: "No, unless you turn on sync in Pro. Data stays on your iPhone, and when sync is on it travels over an encrypted connection.",
+          },
+        },
+        {
+          question: {
+            vi: "Ứng dụng chạy trên thiết bị nào?",
+            en: "Which devices does it run on?",
+          },
+          answer: {
+            vi: "Hiện Sổ Thu Chi có trên iPhone qua App Store, yêu cầu iOS 18 trở lên, giao diện tiếng Việt và tiếng Anh.",
+            en: "Sổ Thu Chi is currently available for iPhone on the App Store, requires iOS 18 or later, and comes in Vietnamese and English.",
+          },
+        },
+      ],
     },
   },
   {
@@ -331,6 +477,83 @@ export const projects: Project[] = [
           en: "Deployed on a VPS with Docker Compose, Caddy and Cloudflare",
         },
       ],
+      problem: {
+        vi: "Những việc nhỏ như ghép file PDF, định dạng JSON hay đổi Base64 sang ảnh thường đưa người dùng tới các trang đầy quảng cáo, bắt đăng ký hoặc phải tải tệp lên một máy chủ không rõ ràng. Với tài liệu cá nhân hay dữ liệu công việc, tải lên như vậy rất khó yên tâm. Mỗi việc lại nằm ở một trang khác nhau nên mất thời gian tìm.",
+        en: "Small jobs like merging PDFs, formatting JSON or turning Base64 into an image usually send people to ad-heavy sites that want a sign-up or an upload to an unknown server. That is hard to trust with personal documents or work data, and every job lives on a different site.",
+      },
+      solution: [
+        {
+          vi: "ToolNest gom hơn 30 công cụ vào một chỗ, chia thành 8 nhóm: công cụ AI, hình ảnh, PDF, video và âm thanh, code và dữ liệu, Base64, văn bản và thời gian. Phần lớn công cụ xử lý ngay trong trình duyệt nên tệp không rời khỏi máy người dùng, không cần tài khoản và không giới hạn số lần dùng.",
+          en: "ToolNest puts 30+ tools in one place across 8 groups: AI tools, images, PDF, video and audio, code and data, Base64, text and time. Most tools run in the browser, so files never leave the user's device, with no account and no usage limits.",
+        },
+        {
+          vi: "Một số công cụ tiêu biểu: ghép, tách, nén PDF và chuyển PDF sang JPG; JSON Formatter, JWT Decoder, Hash Generator; chuyển Base64 sang ảnh, CSV, JSON; nén ảnh và xoá nền ảnh bằng AI; nén video; đếm từ, tạo slug URL; Unix Timestamp và Cron Parser.",
+          en: "Typical tools include merging, splitting and compressing PDFs and converting PDF to JPG; JSON Formatter, JWT Decoder and Hash Generator; Base64 to image, CSV and JSON; image compression and AI background removal; video compression; word counting and URL slugs; Unix Timestamp and Cron Parser.",
+        },
+        {
+          vi: "Giao diện theo phong cách terminal, có ô tìm công cụ nhanh, chạy tốt trên điện thoại và chuyển được giữa tiếng Việt, tiếng Anh và tiếng Trung. Toàn bộ hệ thống tự vận hành trên VPS bằng Docker Compose, Caddy và Cloudflare.",
+          en: "The interface is terminal-styled, with a quick tool search, works well on phones and switches between Vietnamese, English and Chinese. The whole system is self-hosted on a VPS with Docker Compose, Caddy and Cloudflare.",
+        },
+      ],
+      stack: [
+        {
+          name: "Next.js + TypeScript",
+          role: {
+            vi: "Giao diện và trang riêng cho từng công cụ ở ba ngôn ngữ",
+            en: "The interface and a page for every tool in three languages",
+          },
+        },
+        {
+          name: "Tailwind v4",
+          role: {
+            vi: "Giao diện phong cách terminal, hiển thị tốt trên điện thoại",
+            en: "Terminal-style UI that works well on phones",
+          },
+        },
+        {
+          name: "Golang",
+          role: {
+            vi: "API phía máy chủ và trang quản trị công cụ",
+            en: "Server-side API and the tool admin panel",
+          },
+        },
+        {
+          name: "MySQL",
+          role: {
+            vi: "Lưu dữ liệu và cấu hình công cụ",
+            en: "Stores tool data and configuration",
+          },
+        },
+        {
+          name: "Docker",
+          role: {
+            vi: "Triển khai trên VPS cùng Caddy và Cloudflare",
+            en: "Deployment on a VPS alongside Caddy and Cloudflare",
+          },
+        },
+      ],
+      faq: [
+        {
+          question: {
+            vi: "ToolNest có mất phí không?",
+            en: "Does ToolNest cost anything?",
+          },
+          answer: {
+            vi: "Không. Mọi công cụ đều miễn phí, không giới hạn và không cần tạo tài khoản.",
+            en: "No. Every tool is free, unlimited and needs no account.",
+          },
+        },
+        {
+          question: {
+            vi: "Tệp của tôi có bị tải lên máy chủ không?",
+            en: "Are my files uploaded to a server?",
+          },
+          answer: {
+            vi: "Phần lớn công cụ chạy hoàn toàn trong trình duyệt nên tệp không rời khỏi thiết bị của bạn.",
+            en: "Most tools run entirely in your browser, so your files never leave your device.",
+          },
+        },
+      ],
     },
   },
   {
@@ -370,6 +593,55 @@ export const projects: Project[] = [
         {
           vi: "Đang phát triển thành ứng dụng để mọi người tự tạo thiệp mời cưới online",
           en: "Growing into an app where anyone can create their own online invitations",
+        },
+        {
+          vi: "Thư viện mẫu website đám cưới, chọn mẫu rồi tuỳ chỉnh và xuất bản",
+          en: "A library of wedding website templates to pick, customise and publish",
+        },
+        {
+          vi: "Có thể thuê thiết kế giao diện riêng theo yêu cầu",
+          en: "Custom designs available on request",
+        },
+      ],
+      problem: {
+        vi: "Khi chuẩn bị đám cưới của mình, tôi muốn có một website mời cưới kể câu chuyện của hai đứa, ghi rõ lịch các sự kiện, có album ảnh và chỗ để khách xác nhận tham dự, thay vì chỉ gửi thiệp giấy. Tự viết code thì tôi làm được, nhưng phần lớn các cặp đôi không làm được việc đó.",
+        en: "While preparing for my own wedding, I wanted an invitation website that told our story, listed the events, held a photo album and let guests confirm they were coming, rather than only sending paper cards. I could code it myself, but most couples cannot.",
+      },
+      solution: [
+        {
+          vi: "Bản đầu tiên là website mời cưới cho đám cưới của tôi năm 2023, gồm phần giới thiệu cô dâu chú rể, câu chuyện tình yêu, sự kiện, bộ sưu tập ảnh và mục xác nhận tham dự.",
+          en: "The first version was the invitation website for my own wedding in 2023, with sections for the couple, our love story, the events, a photo gallery and RSVP.",
+        },
+        {
+          vi: "Từ đó tôi phát triển Wixio, nền tảng để các cặp đôi tự làm website đám cưới: đăng ký tài khoản, chọn mẫu trong thư viện template, tuỳ chỉnh nội dung rồi xuất bản. Cặp đôi muốn giao diện riêng có thể thuê thiết kế theo yêu cầu.",
+          en: "From there I started Wixio, a platform where couples build their own wedding website: sign up, pick a template from the library, customise the content and publish. Couples who want something unique can order a custom design.",
+        },
+        {
+          vi: "Dự án vẫn đang được phát triển tiếp. Giao diện dùng Vue.js và Next.js, phía máy chủ là Golang và MySQL.",
+          en: "The project is still in active development. The front end uses Vue.js and Next.js, with Go and MySQL on the server.",
+        },
+      ],
+      stack: [
+        {
+          name: "Vue.js / Next.js",
+          role: {
+            vi: "Giao diện nền tảng và các mẫu website đám cưới",
+            en: "The platform interface and wedding website templates",
+          },
+        },
+        {
+          name: "Golang",
+          role: {
+            vi: "API backend cho tài khoản, website và template",
+            en: "Backend API for accounts, websites and templates",
+          },
+        },
+        {
+          name: "MySQL",
+          role: {
+            vi: "Lưu dữ liệu người dùng và nội dung website",
+            en: "Stores user data and website content",
+          },
         },
       ],
     },
@@ -413,6 +685,54 @@ export const projects: Project[] = [
         {
           vi: "Tích hợp AI phân tích thị trường",
           en: "Built-in AI market analysis",
+        },
+      ],
+      problem: {
+        vi: "Khi giá crypto đi ngang trong một vùng hẹp, giao dịch tay vừa tốn thời gian ngồi canh vừa dễ bỏ lỡ các nhịp lên xuống nhỏ. Chiến lược lưới (grid trading) xử lý việc này bằng cách đặt sẵn nhiều lệnh mua bán ở các mức giá cách đều nhau, nhưng cần một công cụ chạy liên tục và cần đánh giá được thị trường có còn đi ngang hay không.",
+        en: "When crypto prices move sideways in a narrow range, trading by hand means watching the screen for hours and still missing the small swings. Grid trading handles this by placing buy and sell orders at evenly spaced price levels, but it needs a tool that runs continuously and a way to judge whether the market is still ranging.",
+      },
+      solution: [
+        {
+          vi: "Grid Bot Trading là ứng dụng desktop tự đặt và quản lý lưới lệnh trong vùng giá người dùng chọn: mua ở các mức thấp, bán ở các mức cao hơn và lặp lại khi giá dao động trong vùng.",
+          en: "Grid Bot Trading is a desktop app that places and manages a grid of orders inside the price range the user chooses: buying at the lower levels, selling at the higher ones and repeating as the price moves within the range.",
+        },
+        {
+          vi: "Chiến lược lưới hợp với thị trường đi ngang, ít biến động, nên bot tích hợp OpenAI để phân tích thị trường, giúp người dùng có thêm góc nhìn trước khi chạy lưới.",
+          en: "Grid trading suits sideways, low-volatility markets, so the bot uses OpenAI for market analysis to give the user another view before running a grid.",
+        },
+        {
+          vi: "Phần lõi viết bằng Python, giao diện desktop bằng Electron.js và dữ liệu lưu cục bộ bằng SQLite ngay trên máy người dùng.",
+          en: "The core is written in Python, the desktop interface uses Electron.js, and data is stored locally with SQLite on the user's machine.",
+        },
+      ],
+      stack: [
+        {
+          name: "Python",
+          role: {
+            vi: "Lõi bot: tính lưới và quản lý lệnh",
+            en: "The bot core: grid calculation and order management",
+          },
+        },
+        {
+          name: "Electron.js",
+          role: {
+            vi: "Giao diện ứng dụng desktop",
+            en: "The desktop app interface",
+          },
+        },
+        {
+          name: "SQLite",
+          role: {
+            vi: "Lưu dữ liệu cục bộ trên máy người dùng",
+            en: "Local storage on the user's machine",
+          },
+        },
+        {
+          name: "OpenAI",
+          role: {
+            vi: "Phân tích thị trường bằng AI",
+            en: "AI market analysis",
+          },
         },
       ],
     },

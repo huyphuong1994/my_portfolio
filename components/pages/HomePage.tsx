@@ -31,7 +31,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <ExperienceSection />
         <ContactSection />
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

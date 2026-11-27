@@ -2,6 +2,8 @@ import { ExternalLink } from "lucide-react";
 import {
   ContactPanel,
   DocColumns,
+  DocDefinitions,
+  DocFaq,
   DocHeader,
   DocList,
   DocPage,
@@ -18,8 +20,13 @@ import type { Bilingual, Locale } from "@/types";
 
 const COPY = {
   overview: { vi: "Tổng quan", en: "Overview" },
+  problem: { vi: "Bài toán", en: "The problem" },
+  solution: { vi: "Giải pháp", en: "The solution" },
   features: { vi: "Điểm chính", en: "Key points" },
+  stack: { vi: "Công nghệ sử dụng", en: "Tech stack" },
+  faq: { vi: "Câu hỏi thường gặp", en: "Frequently asked questions" },
   services: { vi: "Dịch vụ liên quan", en: "Related services" },
+  others: { vi: "Dự án khác", en: "Other projects" },
   role: { vi: "Vai trò", en: "Role" },
   year: { vi: "Năm", en: "Year" },
   status: { vi: "Trạng thái", en: "Status" },
@@ -33,10 +40,17 @@ export function ProjectDetail({
   project: (typeof caseStudies)[number];
   locale: Locale;
 }) {
-  const { slug, metaDescription, features } = project.caseStudy;
+  const { slug, metaDescription, features, problem, solution, stack, faq } =
+    project.caseStudy;
   const relatedServices = services.filter((service) =>
     service.projectSlugs.includes(slug)
   );
+  // Link chéo giữa các trang dự án để trang nào cũng có đường vào từ trang khác.
+  const otherProjects = caseStudies.filter(
+    (item) => item.caseStudy.slug !== slug
+  );
+  const paragraphClass =
+    "text-sm leading-relaxed text-[var(--color-fg-muted)] sm:text-base";
 
   const facts = [
     { label: COPY.role[locale], value: project.role[locale] },
@@ -72,9 +86,21 @@ export function ProjectDetail({
         main={
           <>
             <DocSection title={COPY.overview[locale]}>
-              <p className="text-sm leading-relaxed text-[var(--color-fg-muted)] sm:text-base">
-                {project.description[locale]}
-              </p>
+              <p className={paragraphClass}>{project.description[locale]}</p>
+            </DocSection>
+
+            <DocSection title={COPY.problem[locale]}>
+              <p className={paragraphClass}>{problem[locale]}</p>
+            </DocSection>
+
+            <DocSection title={COPY.solution[locale]}>
+              <div className="space-y-4">
+                {solution.map((paragraph) => (
+                  <p key={paragraph.en} className={paragraphClass}>
+                    {paragraph[locale]}
+                  </p>
+                ))}
+              </div>
             </DocSection>
 
             <DocSection title={COPY.features[locale]}>
@@ -83,6 +109,26 @@ export function ProjectDetail({
                 items={features.map((item) => item[locale])}
               />
             </DocSection>
+
+            <DocSection title={COPY.stack[locale]}>
+              <DocDefinitions
+                items={stack.map((item) => ({
+                  term: item.name,
+                  detail: item.role[locale],
+                }))}
+              />
+            </DocSection>
+
+            {faq && faq.length > 0 && (
+              <DocSection title={COPY.faq[locale]}>
+                <DocFaq
+                  items={faq.map((item) => ({
+                    question: item.question[locale],
+                    answer: item.answer[locale],
+                  }))}
+                />
+              </DocSection>
+            )}
 
             <DocSection title={COPY.services[locale]}>
               <LinkList
@@ -125,6 +171,19 @@ export function ProjectDetail({
             </TerminalWindow>
 
             <ContactPanel locale={locale} />
+
+            <div>
+              <h2 className="mb-3 text-sm font-bold text-[var(--color-fg)]">
+                {COPY.others[locale]}
+              </h2>
+              <LinkList
+                links={otherProjects.map((item) => ({
+                  href: projectPath(item.caseStudy.slug, locale),
+                  label: item.title,
+                  note: item.summary[locale],
+                }))}
+              />
+            </div>
           </>
         }
       />

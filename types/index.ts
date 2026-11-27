@@ -41,6 +41,12 @@ export interface Skill {
   years: number;
 }
 
+/** Một công nghệ trong dự án kèm vai trò của nó. */
+export interface StackRole {
+  name: string;
+  role: Bilingual;
+}
+
 /** Nội dung riêng của trang chi tiết dự án. */
 export interface ProjectCaseStudy {
   /** Slug trên URL, dùng dấu gạch ngang. */
@@ -48,6 +54,14 @@ export interface ProjectCaseStudy {
   metaTitle: Bilingual;
   metaDescription: Bilingual;
   features: Bilingual[];
+  /** Bài toán dự án giải quyết, một đoạn văn. */
+  problem: Bilingual;
+  /** Cách giải quyết, mỗi phần tử là một đoạn văn. */
+  solution: Bilingual[];
+  /** Vai trò của từng công nghệ chính trong dự án. */
+  stack: StackRole[];
+  /** Câu hỏi riêng của dự án; bỏ trống thì trang không hiện mục FAQ. */
+  faq?: FaqItem[];
 }
 
 /** A project displayed in the projects grid. */

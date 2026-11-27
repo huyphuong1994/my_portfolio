@@ -11,4 +11,4 @@ export const SITE_URL =
  * Không dùng thời điểm build: Google chỉ tin `lastmod` khi nó phản ánh đúng
  * thay đổi thật, còn deploy lại mà nội dung không đổi thì không được tính.
  */
-export const SITE_LAST_MODIFIED = "2026-11-04";
+export const SITE_LAST_MODIFIED = "2026-11-27";

@@ -62,7 +62,7 @@ export function DocPage({
           {children}
         </div>
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }
@@ -191,6 +191,31 @@ export function DocFaq({
         </div>
       ))}
     </div>
+  );
+}
+
+/** Danh sách "tên: mô tả", ví dụ công nghệ kèm vai trò trong dự án. */
+export function DocDefinitions({
+  items,
+}: {
+  items: { term: string; detail: string }[];
+}) {
+  return (
+    <dl className="divide-y divide-[var(--color-border)] rounded-lg border border-[var(--color-border)]">
+      {items.map(({ term, detail }) => (
+        <div
+          key={term}
+          className="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4"
+        >
+          <dt className="text-sm font-medium text-[var(--color-term-green)]">
+            {term}
+          </dt>
+          <dd className="text-sm leading-relaxed text-[var(--color-fg-muted)]">
+            {detail}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

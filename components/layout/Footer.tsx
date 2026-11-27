@@ -1,18 +1,59 @@
-"use client";
-
 /**
  * Footer — styled as a terminal status bar / tmux footer.
- * Shows current status, github handle, and a cheeky "last build" timestamp.
+ * Server component: nhận locale qua prop để danh sách dịch vụ và dự án chỉ nằm
+ * trong HTML, không bị đóng gói vào JavaScript gửi xuống trình duyệt.
  */
 
+import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
-import { personal } from "@/lib/data";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import { caseStudies, personal } from "@/lib/data";
+import { projectPath, servicePath } from "@/lib/routes";
+import { services } from "@/lib/services";
+import type { Bilingual, Locale } from "@/types";
 
-export function Footer() {
-  const { t, locale } = useLanguage();
+const COPY = {
+  services: { vi: "dich-vu/", en: "services/" },
+  projects: { vi: "du-an/", en: "projects/" },
+  sitemap: { vi: "Liên kết trong trang", en: "Site links" },
+  status: { vi: "Sẵn sàng cho cơ hội mới", en: "Open to new opportunities" },
+  online: { vi: "Đang online", en: "Online" },
+  builtWith: { vi: "Xây bằng", en: "Built with" },
+} satisfies Record<string, Bilingual>;
 
+/** Một cột link nội bộ, trình bày như kết quả lệnh `ls`. */
+function FooterLinkGroup({
+  dir,
+  links,
+}: {
+  dir: string;
+  links: { href: string; label: string }[];
+}) {
+  return (
+    <div className="space-y-2">
+      <div className="text-xs text-[var(--color-fg-dim)]">
+        ~/portfolio <span className="text-[var(--color-term-green)]">$</span> ls{" "}
+        {dir}
+      </div>
+      <ul className="space-y-1.5">
+        {links.map((link) => (
+          <li key={link.href}>
+            {/* Không prefetch: footer có nhiều link, tải trước hết sẽ phí băng thông. */}
+            <Link
+              href={link.href}
+              prefetch={false}
+              className="text-sm text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-term-green)]"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Footer({ locale }: { locale: Locale }) {
   const buildYear = new Date().getFullYear();
 
   return (
@@ -29,7 +70,7 @@ export function Footer() {
               {personal.name}
             </div>
             <div className="text-sm text-[var(--color-fg-muted)]">
-              {t(personal.title)} · {t(personal.location)}
+              {personal.title[locale]} · {personal.location[locale]}
             </div>
           </div>
 
@@ -70,9 +111,7 @@ export function Footer() {
               uptime
             </div>
             <div className="text-sm text-[var(--color-fg-muted)]">
-              {locale === "vi"
-                ? "Sẵn sàng cho cơ hội mới"
-                : "Open to new opportunities"}
+              {COPY.status[locale]}
             </div>
             <div className="flex items-center gap-2 md:justify-end">
               <span className="relative flex h-2 w-2">
@@ -80,16 +119,38 @@ export function Footer() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-term-green)]" />
               </span>
               <span className="text-xs text-[var(--color-term-green)]">
-                {locale === "vi" ? "Đang online" : "Online"}
+                {COPY.online[locale]}
               </span>
             </div>
           </div>
         </div>
 
+        {/* Link nội bộ tới mọi trang dịch vụ và dự án, giúp Google tìm và
+            đánh giá các trang con từ bất kỳ trang nào. */}
+        <nav
+          aria-label={COPY.sitemap[locale]}
+          className="mt-10 grid gap-10 border-t border-[var(--color-border)] pt-8 sm:grid-cols-2"
+        >
+          <FooterLinkGroup
+            dir={COPY.services[locale]}
+            links={services.map((service) => ({
+              href: servicePath(service, locale),
+              label: service.name[locale],
+            }))}
+          />
+          <FooterLinkGroup
+            dir={COPY.projects[locale]}
+            links={caseStudies.map((project) => ({
+              href: projectPath(project.caseStudy.slug, locale),
+              label: project.title,
+            }))}
+          />
+        </nav>
+
         {/* Bottom status bar */}
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[var(--color-border)] pt-4 text-[11px] text-[var(--color-fg-dim)] sm:flex-row sm:items-center">
           <div>
-            © {buildYear} {personal.name}. {locale === "vi" ? "Xây bằng" : "Built with"}{" "}
+            © {buildYear} {personal.name}. {COPY.builtWith[locale]}{" "}
             <span className="text-[var(--color-term-green)]">Next.js</span>,{" "}
             <span className="text-[var(--color-term-cyan)]">Tailwind</span> &{" "}
             <span className="text-[var(--color-term-purple)]">Framer Motion</span>.
