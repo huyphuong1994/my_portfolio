@@ -557,50 +557,54 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "my_wedding",
-    title: "My Wedding",
+    slug: "wedifly",
+    title: "Wedifly",
     summary: {
-      vi: "Thiệp mời cưới online.",
-      en: "Online wedding invitations.",
+      vi: "Nền tảng tạo thiệp cưới online, mỗi cặp đôi một website riêng.",
+      en: "A platform for online wedding invitations, one website per couple.",
     },
     description: {
-      vi: "Bắt nguồn từ chính đám cưới của bản thân đã tạo ra web https://wedding-hp-ma.vercel.app để mời cưới, " +
-          "tôi đang thực hiện một app cho người khác có thể tự tạo thiệp mời cưới online cho họ.",
-      en: "Inspired by my own wedding, which led to the creation of the website https://wedding-hp-ma.vercel.app, I am now developing an app that allows others to create their own online wedding invitations.",
+      vi: "Nền tảng để các cặp đôi tự tạo website mời cưới: chọn một trong 30 mẫu, điền thông tin, thanh toán bằng QR rồi gửi cho từng khách một đường link ghi đúng tên. " +
+          "Bắt nguồn từ website mời cưới tôi tự làm cho đám cưới của mình.",
+      en: "A platform where couples build their own wedding website: pick one of 30 designs, fill in the details, pay by QR and send every guest a link with their name on it. " +
+          "It grew out of the invitation website I built for my own wedding.",
     },
-    tags: ["Vue.js", "Next.js", "MySQL", "Golang"],
+    tags: ["Nuxt", "Vue.js", "TypeScript", "Golang", "MySQL", "Docker"],
     role: { vi: "Solo Developer", en: "Solo Developer" },
-    year: "2024",
-    status: "in-progress",
-    liveUrl: "https://wixio-fe.vercel.app",
-    githubUrl: "https://github.com/huyphuong1994",
+    year: "2026",
+    status: "shipped",
+    liveUrl: "https://wedifly.com",
     featured: true,
     caseStudy: {
-      slug: "my-wedding",
+      slug: "wedifly",
       metaTitle: {
-        vi: "My Wedding: ứng dụng thiệp mời cưới online",
-        en: "My Wedding: Online Wedding Invitation App",
+        vi: "Wedifly: nền tảng tạo thiệp cưới online",
+        en: "Wedifly: Online Wedding Invitation Platform",
       },
       metaDescription: {
-        vi: "Từ website đám cưới của chính mình đến ứng dụng giúp mọi người tự tạo thiệp mời cưới online. Xây bằng Vue.js, Next.js, Golang và MySQL.",
-        en: "From my own wedding website to an app that lets anyone create online wedding invitations. Built with Vue.js, Next.js, Golang and MySQL.",
+        vi: "Nền tảng tạo website mời cưới với 30 mẫu, link riêng cho từng khách, xác nhận tham dự và ngày âm lịch. Xây bằng Nuxt, Golang, MySQL và Docker.",
+        en: "A wedding website platform with 30 designs, a personal link for every guest, RSVP and lunar dates. Built with Nuxt, Golang, MySQL and Docker.",
       },
       features: [
         {
-          vi: "Bắt nguồn từ website mời cưới cho đám cưới của chính tôi",
-          en: "Started as the invitation website for my own wedding",
+          vi: "30 mẫu thiệp, có mẫu tương tác như cào vé, ghép hình và trò chơi 8-bit",
+          en: "30 designs, including interactive ones such as a scratch card, a jigsaw and an 8-bit game",
         },
         {
-          vi: "Đang phát triển thành ứng dụng để mọi người tự tạo thiệp mời cưới online",
-          en: "Growing into an app where anyone can create their own online invitations",
+          vi: "Mỗi khách một đường link riêng ghi đúng tên, xác nhận tham dự và gửi lời chúc ngay trên thiệp",
+          en: "A personal link for every guest, with RSVP and wishes right on the invitation",
         },
         {
-          vi: "Thư viện mẫu website đám cưới, chọn mẫu rồi tuỳ chỉnh và xuất bản",
-          en: "A library of wedding website templates to pick, customise and publish",
+          vi: "Tự đổi ngày cưới sang âm lịch, khách đọc thiệp bằng sáu ngôn ngữ",
+          en: "Automatic lunar dates, and guests can read the invitation in six languages",
         },
         {
-          vi: "Có thể thuê thiết kế giao diện riêng theo yêu cầu",
-          en: "Custom designs available on request",
+          vi: "Địa chỉ riêng cho từng cặp đôi, gắn được tên miền riêng với HTTPS tự động",
+          en: "An address for every couple, with custom domains and automatic HTTPS",
+        },
+        {
+          vi: "Thanh toán bằng QR chuyển khoản, tiền tới là thiệp tự xuất bản",
+          en: "Bank transfer by QR, and the site publishes itself once the payment arrives",
         },
       ],
       problem: {
@@ -613,34 +617,41 @@ export const projects: Project[] = [
           en: "The first version was the invitation website for my own wedding in 2023, with sections for the couple, our love story, the events, a photo gallery and RSVP.",
         },
         {
-          vi: "Từ đó tôi phát triển Wixio, nền tảng để các cặp đôi tự làm website đám cưới: đăng ký tài khoản, chọn mẫu trong thư viện template, tuỳ chỉnh nội dung rồi xuất bản. Cặp đôi muốn giao diện riêng có thể thuê thiết kế theo yêu cầu.",
-          en: "From there I started Wixio, a platform where couples build their own wedding website: sign up, pick a template from the library, customise the content and publish. Couples who want something unique can order a custom design.",
+          vi: "Từ đó tôi phát triển Wedifly để các cặp đôi tự làm: chọn mẫu, điền thông tin và xem thiệp đổi theo, xuất bản ở địa chỉ riêng rồi gửi link cho từng khách. Số khách tham dự được cộng sẵn và tải về mở bằng Excel.",
+          en: "From there I built Wedifly so couples can do it themselves: pick a design, fill in the details while the invitation updates, publish it at their own address and send each guest a link. Guest numbers are added up automatically and the list opens in Excel.",
         },
         {
-          vi: "Dự án vẫn đang được phát triển tiếp. Giao diện dùng Vue.js và Next.js, phía máy chủ là Golang và MySQL.",
-          en: "The project is still in active development. The front end uses Vue.js and Next.js, with Go and MySQL on the server.",
+          vi: "Hệ thống tự vận hành trên VPS bằng Docker Compose, Caddy và Cloudflare. Giao dịch chuyển khoản được nhận qua webhook của SePay và đối soát định kỳ để không sót đơn.",
+          en: "The system is self-hosted on a VPS with Docker Compose, Caddy and Cloudflare. Bank transfers arrive through SePay webhooks and are reconciled on a schedule so no order is missed.",
         },
       ],
       stack: [
         {
-          name: "Vue.js / Next.js",
+          name: "Nuxt + TypeScript",
           role: {
-            vi: "Giao diện nền tảng và các mẫu website đám cưới",
-            en: "The platform interface and wedding website templates",
+            vi: "Trang nền tảng, bộ dựng thiệp và 30 mẫu, render phía máy chủ để tốt cho SEO",
+            en: "The platform, the invitation builder and 30 designs, server-rendered for SEO",
           },
         },
         {
           name: "Golang",
           role: {
-            vi: "API backend cho tài khoản, website và template",
-            en: "Backend API for accounts, websites and templates",
+            vi: "API cho tài khoản, thiệp, khách mời và thanh toán",
+            en: "API for accounts, invitations, guests and payments",
           },
         },
         {
-          name: "MySQL",
+          name: "MySQL + MinIO",
           role: {
-            vi: "Lưu dữ liệu người dùng và nội dung website",
-            en: "Stores user data and website content",
+            vi: "Lưu dữ liệu thiệp, ảnh và nhạc khách tải lên",
+            en: "Stores invitation data and uploaded photos and music",
+          },
+        },
+        {
+          name: "Docker",
+          role: {
+            vi: "Triển khai trên VPS cùng Caddy và Cloudflare",
+            en: "Deployment on a VPS alongside Caddy and Cloudflare",
           },
         },
       ],

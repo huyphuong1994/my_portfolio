@@ -76,7 +76,7 @@ Chi tiết: https://huyphuong.dev/dich-vu/tich-hop-ai
 - **[Golf Platform](https://huyphuong.dev/du-an/golf-platform)** (https://vngolf-portal.vnpay.vn) — Hệ thống CMS quản lý sân golf VNPAY, đang phục vụ Chí Linh, Sam Tuyền Lâm, Vinpearl Golf và nhiều sân khác. Stack: React, Golang, MySQL, Redis, Docker.
 - **[Sổ Thu Chi](https://huyphuong.dev/du-an/so-thu-chi)** (https://apps.apple.com/us/app/s%E1%BB%95-thu-chi-c%C3%A1-nh%C3%A2n-chi-ti%C3%AAu/id6816637768?l=vi) — Ứng dụng iOS quản lý thu chi cá nhân trên App Store, local-first, có quét hoá đơn, widget, ngân sách và sổ chung gia đình. Stack: Swift, SwiftUI, SQLite, Golang, PostgreSQL.
 - **[ToolNest](https://huyphuong.dev/du-an/toolnest)** (https://toolnest.io.vn) — Website hơn 30 công cụ online miễn phí cho PDF, Base64, code, văn bản và thời gian, hỗ trợ tiếng Việt, tiếng Anh và tiếng Trung. Stack: Next.js, TypeScript, Golang, MySQL, Docker.
-- **[My Wedding](https://huyphuong.dev/du-an/my-wedding)** (https://wixio-fe.vercel.app) — App tạo thiệp mời cưới online. Stack: Vue.js, Next.js, Golang, MySQL.
+- **[Wedifly](https://huyphuong.dev/du-an/wedifly)** (https://wedifly.com) — Nền tảng tạo thiệp cưới online với 30 mẫu, link riêng cho từng khách, xác nhận tham dự và ngày âm lịch. Stack: Nuxt, Vue.js, Golang, MySQL, Docker.
 - **[Grid Bot Trading](https://huyphuong.dev/du-an/grid-bot-trading)** — Desktop bot giao dịch crypto dạng lưới có tích hợp AI phân tích thị trường. Stack: Python, Electron, SQLite, OpenAI.
 - **AI Sub Video** — AI agent tự động thêm phụ đề và lồng tiếng cho video chuẩn Netflix. Stack: Python, AI, Docker.
 

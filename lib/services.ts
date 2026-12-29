@@ -94,7 +94,7 @@ export const services: Service[] = [
       },
     ],
     proof: [paditech.highlights[0], paditech.highlights[1], vccorp.highlights[0]],
-    projectSlugs: ["golf-platform", "my-wedding", "toolnest"],
+    projectSlugs: ["golf-platform", "wedifly", "toolnest"],
     stack: [
       "Next.js",
       "React",
